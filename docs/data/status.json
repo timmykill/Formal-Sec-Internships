@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T14:48:29+00:00",
+ "generated_at": "2026-12-19T14:55:56+00:00",
  "sources": [
   {
    "company": "&Truth",
@@ -10,7 +10,7 @@
    "kept": 0,
    "note": "slug=andtruth",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Amazon / AWS",
@@ -32,7 +32,7 @@
    "kept": 2,
    "note": "slug=anthropic",
    "error": "",
-   "seconds": 2.6
+   "seconds": 3.4
   },
   {
    "company": "Antithesis",
@@ -54,7 +54,7 @@
    "kept": 0,
    "note": "slug=apolloresearch",
    "error": "",
-   "seconds": 1.3
+   "seconds": 0.2
   },
   {
    "company": "Atalanta",
@@ -65,7 +65,7 @@
    "kept": 3,
    "note": "slug=atalanta",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Axiom Math",
@@ -98,7 +98,7 @@
    "kept": 1,
    "note": "pages_ok=5/5",
    "error": "",
-   "seconds": 1.2
+   "seconds": 2.5
   },
   {
    "company": "CISPA",
@@ -109,7 +109,7 @@
    "kept": 0,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 0.3
+   "seconds": 1.2
   },
   {
    "company": "Cantina",
@@ -120,7 +120,7 @@
    "kept": 1,
    "note": "slug=cantina",
    "error": "",
-   "seconds": 0.0
+   "seconds": 0.1
   },
   {
    "company": "Certora",
@@ -131,7 +131,7 @@
    "kept": 0,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.6
   },
   {
    "company": "Code Metal",
@@ -142,7 +142,7 @@
    "kept": 2,
    "note": "slug=code-metal",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Cognition",
@@ -153,7 +153,7 @@
    "kept": 0,
    "note": "slug=cognition",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Cohere",
@@ -164,7 +164,7 @@
    "kept": 0,
    "note": "slug=cohere",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.1
   },
   {
    "company": "Elicit",
@@ -175,7 +175,7 @@
    "kept": 1,
    "note": "slug=elicit",
    "error": "",
-   "seconds": 0.0
+   "seconds": 0.2
   },
   {
    "company": "FAR.AI",
@@ -186,7 +186,7 @@
    "kept": 0,
    "note": "slug=far-ai",
    "error": "",
-   "seconds": 0.9
+   "seconds": 0.4
   },
   {
    "company": "FVjobs",
@@ -197,7 +197,7 @@
    "kept": 73,
    "note": "CC0 data",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.4
   },
   {
    "company": "Goodfire",
@@ -219,7 +219,7 @@
    "kept": 17,
    "note": "",
    "error": "",
-   "seconds": 5.6
+   "seconds": 3.4
   },
   {
    "company": "H Company",
@@ -230,7 +230,7 @@
    "kept": 0,
    "note": "slug=hcompany",
    "error": "",
-   "seconds": 0.0
+   "seconds": 0.1
   },
   {
    "company": "Haize Labs",
@@ -241,7 +241,7 @@
    "kept": 2,
    "note": "slug=haizelabs",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Harmonic",
@@ -252,7 +252,7 @@
    "kept": 2,
    "note": "slug=harmonic",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Hugging Face",
@@ -285,7 +285,7 @@
    "kept": 0,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 0.2
+   "seconds": 1.3
   },
   {
    "company": "Imbue",
@@ -296,7 +296,7 @@
    "kept": 0,
    "note": "slug=imbue",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Inria",
@@ -307,7 +307,7 @@
    "kept": 4,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 0.5
+   "seconds": 2.2
   },
   {
    "company": "Jane Street",
@@ -318,7 +318,7 @@
    "kept": 0,
    "note": "slug=janestreet",
    "error": "",
-   "seconds": 1.0
+   "seconds": 0.9
   },
   {
    "company": "JetBrains",
@@ -362,7 +362,7 @@
    "kept": 0,
    "note": "slug=metr",
    "error": "",
-   "seconds": 1.1
+   "seconds": 0.2
   },
   {
    "company": "Microsoft Research",
@@ -373,7 +373,7 @@
    "kept": 1,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 1.0
+   "seconds": 2.8
   },
   {
    "company": "Mistral AI",
@@ -384,7 +384,7 @@
    "kept": 7,
    "note": "slug=mistral.ai",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.2
   },
   {
    "company": "Normal Computing",
@@ -395,7 +395,7 @@
    "kept": 1,
    "note": "slug=normalcomputing",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "OpenAI",
@@ -406,7 +406,7 @@
    "kept": 0,
    "note": "slug=openai",
    "error": "",
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
    "company": "Perplexity",
@@ -417,7 +417,7 @@
    "kept": 4,
    "note": "slug=perplexity",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Prime Intellect",
@@ -428,7 +428,7 @@
    "kept": 0,
    "note": "slug=primeintellect",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Redwood Research",
@@ -439,7 +439,7 @@
    "kept": 1,
    "note": "slug=redwoodresearch",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Reflection AI",
@@ -450,7 +450,7 @@
    "kept": 0,
    "note": "slug=reflectionai",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Rocq Discourse",
@@ -461,7 +461,7 @@
    "kept": 1,
    "note": "30 threads",
    "error": "",
-   "seconds": 0.6
+   "seconds": 0.3
   },
   {
    "company": "Scale AI",
@@ -472,7 +472,7 @@
    "kept": 2,
    "note": "slug=scaleai",
    "error": "",
-   "seconds": 0.7
+   "seconds": 1.7
   },
   {
    "company": "Semgrep",
@@ -494,7 +494,7 @@
    "kept": 0,
    "note": "slug=sonarsource",
    "error": "",
-   "seconds": 1.3
+   "seconds": 0.8
   },
   {
    "company": "Theorem",
@@ -505,7 +505,7 @@
    "kept": 1,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Thinking Machines",
@@ -538,7 +538,7 @@
    "kept": 0,
    "note": "slug=trailofbits",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "UK AI Security Institute",
@@ -549,7 +549,7 @@
    "kept": 1,
    "note": "slug=aisi",
    "error": "",
-   "seconds": 0.4
+   "seconds": 0.6
   },
   {
    "company": "Veridise",
@@ -571,7 +571,7 @@
    "kept": 0,
    "note": "slug=poolside",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.0
   }
  ]
 }

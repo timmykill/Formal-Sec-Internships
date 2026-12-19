@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T14:48:29+00:00",
+ "generated_at": "2026-12-19T14:55:56+00:00",
  "profile": "formal-methods+genai",
  "started": "2026-12-19",
  "count": 144,
@@ -2752,32 +2752,6 @@
    "v": 5
   },
   {
-   "id": "75cc38ad3877",
-   "company": "Amazon / AWS",
-   "group": "big",
-   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "location": "Luxembourg, LUX",
-   "url": "https://www.amazon.jobs/en/jobs/10574920/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
-   "posted": "2026-10-09",
-   "kind": "internship",
-   "tags": [
-    "ml"
-   ],
-   "via": "amazon",
-   "elig": "phd",
-   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "dtags": [
-    "genai"
-   ],
-   "tier": "genai",
-   "desc_len": 6051,
-   "region": "europe",
-   "country": "Central/Eastern Europe",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-19",
-   "v": 5
-  },
-  {
    "id": "b8fde5da050a",
    "company": "Amazon / AWS",
    "group": "big",
@@ -2799,6 +2773,32 @@
    "desc_len": 5502,
    "region": "other",
    "country": "",
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "v": 5
+  },
+  {
+   "id": "75cc38ad3877",
+   "company": "Amazon / AWS",
+   "group": "big",
+   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "location": "Luxembourg, LUX",
+   "url": "https://www.amazon.jobs/en/jobs/10574920/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
+   "posted": "2026-10-09",
+   "kind": "internship",
+   "tags": [
+    "ml"
+   ],
+   "via": "amazon",
+   "elig": "phd",
+   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "dtags": [
+    "genai"
+   ],
+   "tier": "genai",
+   "desc_len": 6051,
+   "region": "europe",
+   "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-19",
    "v": 5
