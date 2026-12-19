@@ -1,145 +1,107 @@
-"""Sources to track: DevOps / cloud & infrastructure / telco / green computing, plus PhD and
-post-graduate programmes.
+"""Sources: teams working on formal methods and / or generative models that take interns.
 
-group:   big | cloud | telco | green | research | portal | programme
+group:   prover | ailab | fm | big | research | board
 type:    one of scraper.fetchers.FETCHERS
 Optional per-source keys:
-  require_topic   drop postings whose title AND description match none of the topics
-                  (use it for huge or off-topic boards: Bosch, SAP, Inria, portals...)
-  kind_hint       kind assigned when the title says nothing (e.g. "phd" for FindAPhD)
   default_location / default_region   used when the posting has no location
   max_details     cap on description downloads per run (default 80)
+  max_age_days    (forums) ignore older threads
+  assume          topics given to every internship / fellowship of the source, for places where they are
+                  implied and the text doesn't spell them out ("Expression of interest: 2027 internships")
+  assume_title    regex: restrict "assume" to these titles
 Fields like slug / site / host accept a list of candidates; the first working one is used.
-ats_any tries several backends in order (useful when the ATS is not known for sure).
 
-Entries marked "unverified" are best guesses: if they fail, the Source status panel says so.
+Every posting goes through classify.tier_of(): what has nothing to do with formal methods or
+generative models is dropped, so no per-source topic filter is needed.
+
+Workday career sites (NVIDIA, Intel ...) now answer bots with a captcha, so they are not
+listed here: their formal-methods postings still arrive through FVjobs.
 """
 
-# Typical search terms for boards that need a query (Workday, SmartRecruiters, Eightfold, Oracle...)
-Q_EARLY = ["intern", "internship", "graduate", "trainee", "PhD"]
-Q_INFRA = ["cloud intern", "devops intern", "network intern", "infrastructure intern", "graduate cloud",
-           "graduate network", "SRE intern", "PhD"]
 
-
-def _any(*cands):
-    """ats_any candidates helper: _any(("greenhouse", "x"), ("lever", "x"))."""
-    return [{"type": t, "slug": s} for t, s in cands]
+def _s(company, group, type_, slug, **kw):
+    return {"company": company, "group": group, "type": type_, "slug": [slug], **kw}
 
 
 SOURCES = [
-    # ------------------------------------------------------------- Big tech / industry
-    {"company": "Google", "group": "big", "type": "google", "require_topic": True,
-     "queries": ["cloud intern", "infrastructure intern", "network intern", "site reliability intern",
-                 "student researcher", "PhD intern", "graduate"]},
-    {"company": "Amazon / AWS", "group": "big", "type": "amazon", "require_topic": True,
-     "queries": ["AWS intern", "cloud intern", "network intern", "graduate cloud", "PhD intern", "sustainability intern"]},
-    {"company": "IBM", "group": "big", "type": "ibm", "require_topic": True,
-     "queries": ["intern cloud", "intern infrastructure", "research intern", "graduate"]},
-    {"company": "IBM Research", "group": "big", "type": "page_scan",
-     "url": ["https://research.ibm.com/careers", "https://www.zurich.ibm.com/careers/"]},
-    {"company": "NVIDIA", "group": "big", "type": "workday", "host": "nvidia.wd5.myworkdayjobs.com", "require_topic": True,
-     "tenant": "nvidia", "site": ["NVIDIAExternalCareerSite"], "queries": ["intern", "PhD", "graduate"]},
-    {"company": "Intel", "group": "big", "type": "workday", "host": "intel.wd1.myworkdayjobs.com", "require_topic": True,
-     "tenant": "intel", "site": ["External"], "queries": ["intern", "graduate", "PhD"]},
-    {"company": "Cisco", "group": "big", "type": "workday", "host": "cisco.wd5.myworkdayjobs.com",
-     "tenant": "cisco", "site": ["Cisco_Careers"], "queries": Q_EARLY},
-    {"company": "Red Hat", "group": "big", "type": "workday", "host": "redhat.wd5.myworkdayjobs.com",
-     "tenant": "redhat", "site": ["Jobs", "jobs"], "queries": Q_EARLY},
-    {"company": "SUSE", "group": "big", "type": "workday", "host": "suse.wd3.myworkdayjobs.com",  # unverified
-     "tenant": "suse", "site": ["Jobsatsuse", "SUSE", "External"], "queries": Q_EARLY},
-    {"company": "HPE (incl. Juniper)", "group": "big", "type": "workday", "host": "hpe.wd5.myworkdayjobs.com",
-     "tenant": "hpe", "site": ["Jobsathpe", "ACJobSite"], "queries": Q_EARLY},
-    {"company": "Broadcom / VMware", "group": "big", "type": "workday", "host": "broadcom.wd1.myworkdayjobs.com",
-     "tenant": "broadcom", "site": ["External_Career"], "queries": Q_EARLY},  # unverified site
-    {"company": "Equinix", "group": "big", "type": "workday", "host": "equinix.wd1.myworkdayjobs.com",  # unverified
-     "tenant": "equinix", "site": ["External"], "queries": Q_EARLY},
-    {"company": "Airbus", "group": "big", "type": "workday", "host": "ag.wd3.myworkdayjobs.com",  # unverified
-     "tenant": "ag", "site": ["Airbus"], "require_topic": True,
-     "queries": ["VIE", "graduate", "cloud", "network", "PhD", "thèse"]},
-    {"company": "Thales", "group": "big", "type": "workday", "host": "thales.wd3.myworkdayjobs.com",  # unverified
-     "tenant": "thales", "site": ["Careers"], "require_topic": True,
-     "queries": ["VIE", "graduate", "cloud", "devops", "5G", "PhD", "thèse"]},
-    {"company": "Bosch", "group": "big", "type": "smartrecruiters", "slug": ["BoschGroup"], "require_topic": True,
-     "queries": ["cloud intern", "devops", "graduate", "PhD", "network intern", "energy intern"]},
-    {"company": "Spotify", "group": "big", "type": "lever", "slug": ["spotify"]},
-    {"company": "Adyen", "group": "big", "type": "greenhouse", "slug": ["adyen"]},
-    {"company": "Databricks", "group": "big", "type": "greenhouse", "slug": ["databricks"]},
-    {"company": "Snowflake", "group": "big", "type": "phenom",
-     "url": ["https://careers.snowflake.com/us/en/search-results?keywords=intern"]},
-    {"company": "MongoDB", "group": "big", "type": "greenhouse", "slug": ["mongodb"]},
-    {"company": "Hugging Face", "group": "big", "type": "workable", "slug": ["huggingface"]},
+    # ------------------------------------------------- AI for proofs / verified code
+    _s("Axiom Math", "prover", "ashby", "axiommath", assume=["formal", "genai"]),
+    _s("Harmonic", "prover", "ashby", "harmonic", assume=["formal", "genai"]),
+    _s("Code Metal", "prover", "ashby", "code-metal", assume=["formal", "genai"]),
+    _s("Logical Intelligence", "prover", "greenhouse", "logicalintelligence", assume=["formal", "genai"]),
+    _s("Normal Computing", "prover", "ashby", "normalcomputing", assume=["genai"]),
+    _s("&Truth", "prover", "ashby", "andtruth", assume=["formal", "genai"]),
+    _s("Atalanta", "prover", "ashby", "atalanta", assume=["formal", "genai"]),
+    _s("Axiomatic AI", "prover", "greenhouse", "axiomaticai", assume=["formal", "genai"]),
+    {"company": "Theorem", "group": "prover", "type": "link_scan", "default_location": "San Francisco, USA",
+     "url": "https://theorem.dev/careers/", "href": r"prefill_Applying", "keep_query": True,
+     "assume": ["formal", "genai"]},
 
-    # ------------------------------------------------------------- Cloud / DevOps / infra
-    {"company": "Canonical", "group": "cloud", "type": "greenhouse", "slug": ["canonical"]},
-    {"company": "GitLab", "group": "cloud", "type": "greenhouse", "slug": ["gitlab"]},
-    {"company": "Grafana Labs", "group": "cloud", "type": "greenhouse", "slug": ["grafanalabs"]},
-    {"company": "Datadog", "group": "cloud", "type": "greenhouse", "slug": ["datadog"]},
-    {"company": "Elastic", "group": "cloud", "type": "greenhouse", "slug": ["elastic"]},
-    {"company": "Cloudflare", "group": "cloud", "type": "greenhouse", "slug": ["cloudflare"]},
-    {"company": "Fastly", "group": "cloud", "type": "greenhouse", "slug": ["fastly"]},
-    {"company": "Pure Storage", "group": "cloud", "type": "greenhouse", "slug": ["purestorage"]},
-    {"company": "Confluent", "group": "cloud", "type": "ashby", "slug": ["confluent"]},
-    {"company": "Vercel", "group": "cloud", "type": "greenhouse", "slug": ["vercel"]},
-    {"company": "Tailscale", "group": "cloud", "type": "greenhouse", "slug": ["tailscale"]},
-    {"company": "Docker", "group": "cloud", "type": "ats_any",  # unverified
-     "candidates": _any(("ashby", "docker"), ("lever", "docker"), ("greenhouse", "dockerinc"))},
-    {"company": "Kong", "group": "cloud", "type": "ats_any",  # unverified
-     "candidates": _any(("ashby", "kong"), ("greenhouse", "kong"), ("lever", "kong"))},
-    {"company": "Chainguard", "group": "cloud", "type": "ats_any",  # unverified
-     "candidates": _any(("ashby", "chainguard"), ("greenhouse", "chainguard"))},
-    {"company": "Supabase", "group": "cloud", "type": "ats_any",  # unverified
-     "candidates": _any(("ashby", "supabase"), ("greenhouse", "supabase"))},
-    {"company": "OVHcloud", "group": "cloud", "type": "ats_any",  # unverified
-     "candidates": [{"type": "smartrecruiters", "slug": "OVHcloud", "queries": ["intern", "stage", "graduate", "VIE"]},
-                    {"type": "page_scan", "url": ["https://careers.ovhcloud.com/"]}]},
-    {"company": "Scaleway", "group": "cloud", "type": "ats_any",  # unverified
-     "candidates": _any(("lever", "scaleway"), ("ashby", "scaleway"), ("greenhouse", "scaleway"))},
-    {"company": "CERN (IT / computing)", "group": "programme", "type": "smartrecruiters", "slug": ["CERN"],
-     "default_location": "Geneva, Switzerland",
-     "queries": ["graduate", "early career", "doctoral", "technical student", "trainee", "fellow", "internship"]},
+    # ------------------------------------------------- AI labs (LLM training, reasoning, code, safety)
+    _s("Mistral AI", "ailab", "ashby", "mistral.ai", assume=["genai"]),
+    _s("Anthropic", "ailab", "greenhouse", "anthropic", assume=["genai"]),
+    _s("OpenAI", "ailab", "ashby", "openai", assume=["genai"]),
+    _s("Cohere", "ailab", "ashby", "cohere", assume=["genai"]),
+    _s("H Company", "ailab", "ashby", "hcompany", assume=["genai"]),
+    _s("poolside", "ailab", "ashby", "poolside", assume=["genai"]),
+    _s("Reflection AI", "ailab", "ashby", "reflectionai", assume=["genai"]),
+    _s("Cognition", "ailab", "ashby", "cognition", assume=["genai"]),
+    _s("Prime Intellect", "ailab", "ashby", "primeintellect", assume=["genai"]),
+    _s("Thinking Machines", "ailab", "ashby", "thinkingmachines", assume=["genai"]),
+    _s("Together AI", "ailab", "greenhouse", "togetherai", assume=["genai"]),
+    _s("Perplexity", "ailab", "ashby", "perplexity", assume=["genai"]),
+    _s("Scale AI", "ailab", "greenhouse", "scaleai", assume=["genai"]),
+    _s("Hugging Face", "ailab", "workable", "huggingface", assume=["genai"]),
+    _s("LawZero", "ailab", "greenhouse", "lawzero", assume=["genai"]),
+    _s("Goodfire", "ailab", "greenhouse", "goodfire", assume=["genai"]),
+    _s("Redwood Research", "ailab", "ashby", "redwoodresearch", assume=["genai"]),
+    _s("Apollo Research", "ailab", "lever", "apolloresearch", assume=["genai"]),
+    _s("FAR.AI", "ailab", "lever", "far-ai", assume=["genai"]),
+    _s("METR", "ailab", "lever", "metr", assume=["genai"]),
+    _s("UK AI Security Institute", "ailab", "greenhouse", "aisi", assume=["genai"]),
+    _s("Haize Labs", "ailab", "greenhouse", "haizelabs", assume=["genai"]),
+    _s("Elicit", "ailab", "ashby", "elicit", assume=["genai"]),
+    _s("Imbue", "ailab", "greenhouse", "imbue", assume=["genai"]),
 
-    # ------------------------------------------------------------- Telco: vendors & operators
-    {"company": "Nokia", "group": "telco", "type": "oracle_hcm", "host": "fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com",
-     "site": "CX_1", "public_url": "https://jobs.nokia.com/en/sites/CX_1/job/{id}",
-     "queries": ["trainee", "intern", "graduate", "thesis", "PhD"]},
-    {"company": "Ciena", "group": "telco", "type": "workday", "host": "ciena.wd5.myworkdayjobs.com",  # unverified
-     "tenant": "ciena", "site": ["Careers", "External"], "queries": Q_EARLY},
-    # ------------------------------------------------------------- Green / climate-tech / energy
-    {"company": "Watershed", "group": "green", "type": "ats_any",  # unverified
-     "candidates": _any(("ashby", "watershed"), ("greenhouse", "watershedclimate"))},
-    {"company": "Sweep", "group": "green", "type": "ats_any",  # unverified
-     "candidates": _any(("ashby", "sweep"), ("lever", "sweep"))},
-    {"company": "Sylvera", "group": "green", "type": "ats_any",  # unverified
-     "candidates": _any(("ashby", "sylvera"), ("greenhouse", "sylvera"))},
-    # ------------------------------------------------------------- Research labs & institutes
-    {"company": "Inria", "group": "research", "type": "link_scan", "require_topic": True, "default_region": "europe",
-     "default_location": "France",
-     "url": ["https://jobs.inria.fr/public/classic/en/offres"], "href": r"/offres/\d{4}-\d+"},
-    {"company": "Fraunhofer", "group": "research", "type": "link_scan", "require_topic": True,  # unverified
-     "default_location": "Germany",
-     "url": "https://jobs.fraunhofer.de/search/?q={q}&locale=en_US", "href": r"/job/",
-     "queries": ["cloud", "5G", "6G", "edge computing", "network", "energy efficiency computing", "PhD"]},
-    {"company": "CWI Amsterdam", "group": "research", "type": "page_scan", "default_location": "Amsterdam, Netherlands",
-     "url": ["https://www.cwi.nl/en/jobs/vacancies/"]},
-    {"company": "IMDEA Networks", "group": "research", "type": "link_scan", "default_location": "Madrid, Spain",
-     "require_topic": True,
-     "url": ["https://networks.imdea.org/taxonomy_jobs/ingenieria-y-apoyo-a-la-investigacion/",
-             "https://networks.imdea.org/jobs/"], "href": r"networks\.imdea\.org/(en/|es/)?job/[a-z0-9-]+/?$"},
-    {"company": "CTTC", "group": "research", "type": "link_scan", "default_location": "Castelldefels, Spain",
-     "kind_hint": "research", "url": ["https://www.cttc.cat/?p=33435"], "href": r"cttc\.cat/job/[a-z0-9-]+/?$"},
-    {"company": "EURECOM", "group": "research", "type": "page_scan", "default_location": "Sophia Antipolis, France",
-     "url": ["https://www.eurecom.fr/en/eurecom/job-opportunities/job-opportunities"]},
-    # ------------------------------------------------------------- PhD / research job portals
-    {"company": "EURAXESS", "group": "portal", "type": "link_scan", "require_topic": True,  # unverified page layout
-     "url": "https://euraxess.ec.europa.eu/jobs/search?keywords={q}", "href": r"^(https://euraxess\.ec\.europa\.eu)?/jobs/\d+$",
-     "queries": ["cloud computing", "edge computing", "kubernetes", "5G", "6G", "telecommunications network",
-                 "energy efficient computing", "green computing", "distributed systems", "network orchestration",
-                 "backscatter", "serverless", "DevOps"]},
-    {"company": "jobs.ac.uk", "group": "portal", "type": "link_scan", "require_topic": True,  # unverified
-     "default_location": "United Kingdom",
-     "url": "https://www.jobs.ac.uk/search/?keywords={q}", "href": r"^/job/",
-     "queries": ["PhD cloud computing", "PhD edge computing", "PhD 6G", "research assistant cloud", "graduate devops"]},
+    # ------------------------------------------------- Formal methods / program analysis companies
+    _s("Trail of Bits", "fm", "workable", "trailofbits"),
+    _s("Jane Street", "fm", "greenhouse", "janestreet"),
+    _s("Semgrep", "fm", "ashby", "semgrep"),
+    _s("Antithesis", "fm", "ashby", "antithesis"),
+    _s("Cantina", "fm", "ashby", "cantina"),
+    _s("SonarSource", "fm", "lever", "sonarsource"),
+    _s("JetBrains", "fm", "greenhouse", "jetbrains"),
+    {"company": "Certora", "group": "fm", "type": "link_scan", "url": "https://careers.certora.com/jobs",
+     "href": r"/jobs/\d+-"},
+    {"company": "Veridise", "group": "fm", "type": "link_scan", "url": "https://veridise.com/careers/",
+     "href": r"/careers/[a-z0-9-]+/?$"},
 
-    # ------------------------------------------------------------- Post-graduate programmes
+    # ------------------------------------------------- Big tech
+    {"company": "Amazon / AWS", "group": "big", "type": "amazon",
+     "queries": ["automated reasoning intern", "formal verification intern", "applied scientist internship",
+                 "automated reasoning generative AI"], "sort": "relevant", "max_pages": 1},
+    {"company": "Google / DeepMind", "group": "big", "type": "google", "max_pages": 2,
+     "assume": ["genai"], "assume_title": r"(?i)student researcher|research intern",
+     "queries": ["student researcher", "research intern", "formal verification", "theorem proving", "program synthesis"]},
+    {"company": "IBM", "group": "big", "type": "ibm", "queries": ["research intern", "formal verification"]},
+    {"company": "Microsoft Research", "group": "big", "type": "link_scan",
+     "url": "https://www.microsoft.com/en-us/research/careers/open-positions/",
+     "href": r"careers\.microsoft\.com/careers/job/\d+"},
 
+    # ------------------------------------------------- Research institutes
+    {"company": "Inria", "group": "research", "type": "link_scan", "default_region": "europe",
+     "default_location": "France", "url": "https://jobs.inria.fr/public/classic/en/offres", "href": r"/offres/\d{4}-\d+"},
+    {"company": "CEA", "group": "research", "type": "link_scan", "default_region": "europe", "default_location": "France",
+     "url": "https://www.emploi.cea.fr/offre-de-emploi/liste-offres.aspx?keywords={q}&mode=list",
+     "href": r"/offre-de-emploi/emploi-.*_\d+\.aspx", "queries": ["formelle", "formal", "LLM", "Frama-C", "stage preuve"]},
+    {"company": "IMDEA Software", "group": "research", "type": "link_scan", "default_location": "Madrid, Spain",
+     "url": "https://software.imdea.org/careers/", "href": r"^https://software\.imdea\.org/careers/\d{4}-"},
+    {"company": "CISPA", "group": "research", "type": "link_scan", "default_location": "Saarbrücken, Germany",
+     "url": "https://career.cispa.de/jobs", "href": r"/jobs/(?!page)[a-z0-9-]+-\d+$"},
+
+    # ------------------------------------------------- Community boards
+    # Curated formal-verification job board, data released under CC0: https://github.com/typetheoryforall/FVjobs
+    {"company": "FVjobs", "group": "board", "type": "fvjobs", "url": "https://jobs.typetheoryforall.com/jobs.json"},
+    {"company": "Rocq Discourse", "group": "board", "type": "discourse", "host": "discourse.rocq-prover.org",
+     "tag": "jobs", "max_age_days": 270},
 ]

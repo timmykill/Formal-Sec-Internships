@@ -1,20 +1,20 @@
 """Keyword-based classification.
 
-Three independent questions are answered for every posting:
+The goal is to find internships in teams that combine FORMAL METHODS with GENERATIVE MODELS
+(proof-producing LLMs, verified code generation, formal feedback in RL training...), for somebody
+who is currently doing a PhD. Four questions are answered for every posting:
 
-1. kind        - what sort of position is it?  internship | graduate | phd | research | junior
-                 (None means "not an early-career position" and the posting is dropped)
-2. topics      - devops / cloud / telco / green / ml / research (or "other")
-3. eligibility - can somebody who has ALREADY GRADUATED apply?  (extra-curricular internship)
-                 "graduates" | "students" (enrolment required) | "unknown"
+1. kind        - internship | fellowship | team (a regular job: shows that the team exists) | None (dropped)
+2. topics      - formal / genai / reasoning / pl / ml / hardware
+3. tier        - how close it is to the goal: match | formal | reasoning | genai | hardware | None (dropped)
+4. eligibility - can a PhD student apply?  "phd" | "students" | "no" | "unknown"
 
-Philosophy kept from the original tracker: recall over precision for kinds and topics
-(better a false positive than a missed posting). Eligibility is a hint with the matched
-phrase stored next to it, so it can always be checked by hand.
+Topics come from the title (tags) or the description only (dtags). Rules are keyword hints: the
+phrase behind an eligibility label is stored next to it, so it can be checked by hand.
 """
 import re
 
-CLASSIFIER_VERSION = 4   # bump to force re-classification of cached postings
+CLASSIFIER_VERSION = 5   # bump to force re-classification of cached postings
 
 
 def _rx(patterns):
@@ -25,206 +25,160 @@ def _rx(patterns):
 # 1. Kind of position
 # ---------------------------------------------------------------------------
 
-# Never early career / not reachable with a master's degree.
-EXCLUDE = _rx([
-    r"\bpost-?doc", r"post-?doctoral", r"\bprofessor", r"\blecturer\b", r"\bsenior\b", r"\bsr\.?\s",
-    r"\bstaff\b", r"\bprincipal\b", r"\bdirector\b", r"\bhead of\b", r"\bvp\b", r"\bchief\b",
-    r"\bmanager\b(?!.*\b(intern|trainee|graduate)\b)", r"\blead\b(?!.*\b(intern|trainee)\b)",
-    r"\bassistant professor", r"\btenure", r"\bfaculty\b", r"\bhabilitation",
+INTERNSHIP = _rx([
+    r"\bintern(ship|ships|s)?\b", r"\bco-?op\b", r"\bstudent researcher", r"\bresearch student\b",
+    r"\bsummer (research|school project|associate)", r"\bstagiaire\b", r"\bstages?\b", r"\btirocin", r"\bstagista\b",
+    r"\bpraktik(um|ant)", r"\bpr[aá]cticas\b", r"\bplacement\b", r"\bvisiting (phd|ph\.d|doctoral|student|researcher)",
 ])
-
-KIND_PATTERNS = [
-    # order matters: first match wins
-    ("phd", [
-        r"\bph\.?\s?d\.?\s*(position|student|candidate|studentship|scholarship|fellowship|thesis|project|"
-        r"opportunit|researcher|vacanc|offer|programme|program|grant|in\b|on\b)",
-        r"\bfully[- ]funded ph\.?d", r"\bph\.?d\b\s*[-:–]", r"^ph\.?d\b",
-        r"\bdoctoral (student|candidate|researcher|position|fellow|programme|program|network|school|thesis|scholarship)",
-        r"\bdoctorant", r"\bdoctorat\b", r"\bth[eè]se\b(?!.*\bstage\b)", r"\bcifre\b",
-        r"\bdottorat", r"\bdottorando", r"\bpromovend", r"\bpromotieplaats", r"\bdoktorand", r"\bpromotionsstelle",
-        r"\bdoctorado\b", r"\bdoutoramento\b", r"\bearly[- ]stage researcher", r"\b(esr|dc)\s?\d+\b",
-        r"\bmsca\b", r"\bmarie (sk[lł]odowska-)?curie", r"\bdoctoral network",
-    ]),
-    ("internship", [
-        r"\bintern(ship|ships|s)?\b", r"\bco-?op\b", r"\bplacement\b", r"\bsummer (student|analyst|associate|engineer|research)",
-        r"(?<!ph\.d )(?<!phd )(?<!doctoral )\bstudent\b", r"\bworking student\b", r"\bwerkstudent", r"\bpraktik", r"\bpraktyk", r"\bstagiaire\b",
-        r"\bstage\b", r"\bstages\b", r"\btirocin", r"\bstagista\b", r"\bstagi(air|o)", r"\bpr[aá]cticas\b", r"\bbecari",
-        r"\best[aá]gio\b", r"\bstageplaats\b", r"\bafstudeer", r"\bthesis\b", r"\bmaster'?s? (thesis|project)",
-        r"\bapprenti", r"\balternan(ce|t)\b", r"\bresidency\b", r"\bfellowship\b", r"\bsummer of code\b",
-        r"\bmentee\b", r"\bmentorship\b",
-    ]),
-    ("graduate", [
-        r"\bgraduate (programme|program|scheme|trainee|engineer|developer|role|position|opportunit)",
-        r"\bnew grad", r"\brecent grad", r"\byoung graduate", r"\bgraduate trainee",
-        r"\btrainee(ship)?s?\b", r"\bearly[- ]careers?\b", r"(?-i:\bV\.?\s?I\.?\s?E\b)", r"\bvolontariat international",
-        r"\bjeunes? dipl[oô]m", r"\bneo-?laureat", r"\babsolvent", r"\bberufseinsteiger", r"\bdirect[- ]einstieg",
-        r"\btalent (programme|program)", r"\brotational (programme|program)", r"\bstarter\b",
-        r"\bgraduate\b",
-    ]),
-    ("research", [
-        r"\bresearch (engineer|assistant|associate|software engineer|developer|scientist i\b)",
-        r"\bjunior (researcher|research)", r"\bpre-?doc", r"\bing[ée]nieur(e)? (de recherche|d'[ée]tudes|r&d|recherche)",
-        r"\bwissenschaftlich", r"\bassegn[oi] di ricerca", r"\bborsa di (studio|ricerca)", r"\bborsist",
-        r"\bresearch fellow\b", r"\bscientific (assistant|trainee)", r"\br1\b", r"\bfirst stage researcher",
-    ]),
-    ("junior", [
-        r"\bjunior\b", r"\bentry[- ]level\b", r"\bjr\.?\b", r"\bassociate (software|cloud|devops|network|site|platform|systems|data)",
-        r"\b(engineer|developer) i\b",
-    ]),
-]
-_KINDS = [(k, _rx(p)) for k, p in KIND_PATTERNS]
+FELLOWSHIP = _rx([
+    r"\bresiden(t|ts|cy)\b", r"\bfellows?\b", r"\bfellowship", r"\bscholars? program", r"\bmentorship\b",
+])
+# "Research Fellow", "Postdoctoral Fellow"... are jobs for people who already have a PhD.
+NOT_FELLOWSHIP = _rx([
+    r"post-?doc", r"\b(finance|legal|medical|policy|economics|journalism|sales|teaching|senior|principal|distinguished)\b",
+    r"\bhuman frontier\b", r"\bverification fellow",
+])
+# Never relevant, whatever the rest of the title says.
+EXCLUDE = _rx([
+    r"post-?doc", r"\bprofessor", r"\blecturer\b", r"\btenure", r"\bfaculty\b", r"\bhigh school\b", r"\bschüler",
+    r"\bph\.?\s?d\.? (position|studentship|scholarship|thesis|offer|project|programme|program)", r"\bdoctorant", r"\bcifre\b",
+    r"\bmba\b", r"\bapprenti", r"\balternan(ce|t)\b", r"\bwerkstudent", r"\bworking student",
+    r"\b(sales|marketing|recruiter|recruiting (lead|manager|coordinator|operations|and)|talent (partner|lead|sourcer|success)|legal|finance|financial|accounting|payable|purchase|payroll|hr|"
+    r"human resources|communications?|content|design intern|product design\w*|event|account executive|"
+    r"customer|partnerships?|business development|supply chain|mechanical|mechatronics|electrical)\b",
+])
+TEAM_EXCLUDE = _rx([r"\bmanager\b", r"\bdirector\b", r"\bhead of\b", r"\bvp\b", r"\bvice president\b", r"\bchief\b"])
 
 
-def kind_of(title: str, extra: str = "", hint: str | None = None) -> str | None:
-    """Return the kind of early-career position, or None if it is not one."""
-    text = f"{title} {extra}"
-    if EXCLUDE.search(title or ""):
-        # an excluded word in the title only loses if nothing early-career is in the title itself
-        if not re.search(r"\b(intern|trainee|graduate|stage|ph\.?d|doctora|tirocin|praktik)", title or "", re.I):
-            return None
-    if re.search(r"\bintern(ship)?s?\b", title or "", re.I):
-        return "internship"   # "PhD Intern", "Graduate Intern": internships for students, not PhD/graduate posts
-    for kind, rx in _KINDS:
-        if rx.search(text):
-            return kind
-    return hint
+def kind_of(title: str, hint: str | None = None) -> str | None:
+    """Kind of position, or None when the posting can be dropped from its title alone.
+
+    "team" postings are kept only if they turn out to be a "match" (see keep())."""
+    t = title or ""
+    if EXCLUDE.search(t):
+        return None
+    if hint == "internship" or INTERNSHIP.search(t):
+        return "internship"
+    if hint == "fellowship" or (FELLOWSHIP.search(t) and not NOT_FELLOWSHIP.search(t)):
+        return "fellowship"
+    return None if TEAM_EXCLUDE.search(t) else "team"
 
 
 # ---------------------------------------------------------------------------
 # 2. Topics
 # ---------------------------------------------------------------------------
 
-TOPIC_PATTERNS = {
-    "devops": [
-        r"devops", r"dev ops", r"\bsre\b", r"site reliability", r"\bci ?/ ?cd\b", r"\bci-cd\b",
-        r"continuous (integration|delivery|deployment)", r"platform engineer", r"infrastructure as code", r"\biac\b",
-        r"terraform", r"ansible", r"gitops", r"argo ?cd", r"release engineer", r"build (engineer|system)",
-        r"observability", r"\bmlops\b", r"\bpipeline", r"automation engineer", r"reliability engineer",
-        r"production engineer", r"\bjenkins\b", r"github actions", r"gitlab ci",
-    ],
-    "cloud": [
-        r"\bcloud", r"kubernetes", r"\bk8s\b", r"container", r"docker", r"serverless", r"\bfaas\b",
-        r"\baws\b", r"azure", r"\bgcp\b", r"openstack", r"infrastructure", r"\binfra\b", r"data ?cent(er|re)",
-        r"virtuali[sz]", r"\bhpc\b", r"high[- ]performance computing", r"\bstorage\b", r"distributed (system|computing)",
-        r"edge (computing|cloud|ai|devices?|nodes?)", r"\bfog computing", r"microservice", r"orchestrat", r"\blinux\b", r"systems engineer",
-        r"\bwasm\b", r"webassembly", r"compute (platform|infrastructure)",
-    ],
-    "telco": [
-        r"telco", r"telecom", r"t[ée]l[ée]com", r"telecomunicazion", r"\b[2-6]g\b", r"\blte\b", r"(?-i:\bRAN\b)", r"o-?ran\b",
-        r"open ran", r"wireless", r"\bradio", r"(?<!neural )(?<!social )(?<!graph )\bnetworks?\b", r"networking",
-        r"r[ée]seaux?\b", r"\bsdn\b", r"\bnfv\b", r"\bmec\b", r"core network", r"mobile network", r"spectrum",
-        r"antenna", r"satellite", r"\biot\b", r"internet of things", r"backscatter", r"mm-?wave", r"\b3gpp\b",
-        r"signal processing", r"optical", r"\bfib(er|re)\b", r"\bwi-?fi\b", r"\bbaseband", r"\brf\b", r"\bnetzwerk",
-        r"\bmobilfunk", r"\breti\b",
-    ],
-    "green": [
-        r"sustainab", r"\bgreen\b", r"energy", r"[ée]nergi", r"carbon", r"climat", r"emission", r"low[- ]power",
-        r"power[- ]efficien", r"power consumption", r"renewable", r"environment(al)?\b", r"net[- ]zero",
-        r"decarboni", r"durabilit", r"d[ée]veloppement durable", r"sostenib", r"risparmio energetico", r"\beco[- ](design|friendly|conception|responsible)", r"\becolog",
-        r"frugal", r"smart grid", r"\bgrid\b", r"\bwatt", r"nachhaltig", r"duurzaam", r"\blca\b", r"life[- ]cycle assessment",
-    ],
-    "ml": [
-        r"\bai\b", r"\bml\b", r"machine learning", r"deep learning", r"\bllms?\b", r"language model", r"data scien",
-        r"neural", r"computer vision", r"\bnlp\b", r"reinforcement learning", r"generative", r"\bgenai\b",
-        r"intelligence artificielle", r"intelligenza artificiale", r"k[üu]nstliche intelligenz", r"federated learning",
-        r"\bia\b", r"artificial intelligence",
-    ],
-    "research": [
-        r"research", r"scientist", r"ph\.?d", r"doctora", r"\blabs?\b", r"r&d", r"thesis", r"th[eè]se", r"recherche",
-        r"ricerca", r"forschung", r"investigaci", r"academic",
-    ],
-}
-_TOPICS = {k: _rx(v) for k, v in TOPIC_PATTERNS.items()}
-_TOPIC_ORDER = ["devops", "cloud", "telco", "green", "ml", "research"]
-# Sources with require_topic=True keep only postings matching one of these.
-# Add "ml" here to also keep pure machine-learning postings from big boards (Inria, Bosch, portals...).
-CORE_TOPICS = {"devops", "cloud", "telco", "green"}
+_FORMAL = [
+    r"formal(ly)? (methods?|verif\w+|proofs?|reasoning|semantics|specifications?|guarantees?|math\w*|logic|languages? and)",
+    r"formally (prov\w+|specif\w+)", r"\bformali[sz](ation|ing) (of )?(math\w*|proofs?)", r"\bauto-?formali[sz]ation",
+    r"theorem[- ]prov\w+", r"proof (assistants?|engineer\w*|search|synthesis|automation|checkers?)",
+    r"automated (reasoning|theorem|deduction)", r"(?-i:\bLean\s?4?\b)(?! (manufactur|six|start|process|team|management|operation|principle|thinking|certif))",
+    r"(?-i:\b(Coq|Rocq|Isabelle|Dafny|Verus|Agda|Idris|TLA\+|Why3|Viper|Creusot|Aeneas|Frama-C|HOL4?|ACL2|Kani|CBMC)\b)",
+    r"(?-i:\bF\*)", r"\bmathlib\b", r"\b(?-i:SMT)\b(?! (line|assembly|machine|process|component|manufactur))", r"\b(?-i:SAT) solv\w+",
+    r"model[- ]check\w+", r"(program|software|compiler|code|deductive|semantic) verification", r"verified (code|software|compil\w+|systems?)",
+    r"refinement types?", r"dependent types?", r"separation logic", r"symbolic execution", r"abstract interpretation",
+    r"m[ée]thodes formelles", r"v[ée]rification formelle", r"preuve(s)? (formelles?|de programmes?)", r"assistants? de preuve",
+    r"metodi formali", r"verifica formale",
+]
+_GENAI = [
+    r"\bllms?\b", r"language models?", r"mod[èe]les? de langage", r"generative (ai|models?)", r"\bgenai\b", r"\bgen ai\b",
+    r"foundation models?", r"\bfrontier (ai|models?)", r"agentic", r"\bai (coding )?agents?\b", r"\bpost-?training\b", r"\bpre-?training\b",
+    r"diffusion models?", r"transformers?\b", r"\brlhf\b", r"\bia g[ée]n[ée]rative",
+]
+# Work on LLMs that is a neighbour of formal methods: verifiable rewards, code, maths.
+_REASONING = [
+    r"program synthesis", r"code (generation|models?|synthesis|llms?)", r"(ai|llms?) for (code|math\w*|software engineering)",
+    r"neuro-?symbolic", r"mathematical reasoning", r"\bai4?math\b", r"ai for math\w*", r"verifiable (rewards?|reasoning|ai)",
+    r"reward (models?|modell?ing|functions?)", r"reinforcement learning", r"\brl environments?", r"coding agents?",
+    r"scalable oversight", r"\bguaranteed[- ]safe", r"reasoning models?",
+]
+_PL = [
+    r"compilers?\b", r"programming languages?", r"static analysis", r"program analysis", r"type systems?", r"\bllvm\b", r"\bmlir\b",
+    r"\bfuzzing\b", r"decompil\w+", r"binary analysis", r"(?-i:\bRust\b)", r"\bocaml\b",
+]
+_ML = [
+    r"machine learning", r"deep learning", r"\bml\b", r"\bai\b", r"artificial intelligence", r"neural", r"\bnlp\b",
+    r"intelligence artificielle", r"(?-i:\bIA\b)", r"applied scien(ce|tist)",
+]
+# "Formal verification" also is a routine job in chip design, a different world from proofs about software.
+_HARDWARE = [
+    r"\brtl\b", r"system ?verilog", r"\bverilog\b", r"\bvhdl\b", r"\buvm\b", r"jasper ?gold", r"\bvc formal\b", r"\basics?\b",
+    r"\bsocs?\b", r"\bfpga\b", r"silicon", r"design verification", r"tape-?out", r"\beda\b", r"hardware (ip|design|verification)",
+]
+_PATTERNS = {"formal": _FORMAL, "genai": _GENAI, "reasoning": _REASONING, "pl": _PL, "ml": _ML, "hardware": _HARDWARE}
+TOPICS = list(_PATTERNS)
+_TOPIC_RX = {k: _rx(v) for k, v in _PATTERNS.items()}
+# Different terms needed in a description: a single one is usually boilerplate ("automated reasoning" in
+# the list of skills of every Amazon internship, "LLM" in every company blurb).
+_DESC_MIN = {"formal": 2, "genai": 2, "reasoning": 1, "pl": 2, "ml": 2, "hardware": 2}
 
 
-def topics_of(text: str) -> list[str]:
-    tags = [t for t in _TOPIC_ORDER if _TOPICS[t].search(text or "")]
-    return tags or ["other"]
+def topics_of(title: str) -> list[str]:
+    return [t for t in TOPICS if _TOPIC_RX[t].search(title or "")]
 
 
-# Descriptions are full of boilerplate ("our cloud platform", "sustainable future", "global network"...),
-# so description-only topics use specific technical terms and need >= 2 different ones.
-DESC_PATTERNS = {
-    "devops": [r"devops", r"\bsre\b", r"site reliability", r"\bci ?/ ?cd\b", r"terraform", r"ansible", r"gitops",
-               r"argo ?cd", r"\bjenkins\b", r"github actions", r"gitlab ci", r"infrastructure as code", r"\bhelm\b",
-               r"prometheus", r"observability", r"\bpuppet\b", r"\bchef\b"],
-    "cloud": [r"kubernetes", r"\bk8s\b", r"\bdocker\b", r"containeri[sz]", r"container (orchestration|runtime|platform)",
-              r"serverless", r"openstack", r"\baws\b", r"\bazure\b", r"\bgcp\b", r"microservices?", r"distributed systems?",
-              r"edge computing", r"virtuali[sz]ation", r"\bhpc\b", r"cloud[- ]native", r"\bcncf\b"],
-    "telco": [r"\b5g\b", r"\b6g\b", r"\blte\b", r"o-?ran\b", r"open ran", r"\b3gpp\b", r"(?-i:\bRAN\b)", r"\bsdn\b",
-              r"\bnfv\b", r"core network", r"mm-?wave", r"baseband", r"telecommunications?", r"wireless communication",
-              r"radio access", r"\bmec\b"],
-    "green": [r"energy[- ]efficien", r"energy consumption", r"power consumption", r"carbon footprint", r"carbon emission",
-              r"green (computing|software|it|ai)", r"sustainable (computing|software|it)", r"energy[- ]aware", r"low[- ]power",
-              r"decarboni", r"life[- ]cycle assessment", r"\blca\b", r"renewable energ"],
-    "ml": [r"machine learning", r"deep learning", r"pytorch", r"tensorflow", r"\bllms?\b", r"neural networks?",
-           r"computer vision", r"\bnlp\b", r"reinforcement learning", r"large language model"],
-}
-_DESC = {k: [re.compile(p, re.I) for p in v] for k, v in DESC_PATTERNS.items()}
-
-
-def desc_topics(desc: str, already: list[str]) -> list[str]:
-    """Topics found only in the description (>= 2 different specific terms)."""
-    out = []
-    for t in _TOPIC_ORDER:
-        if t in already or t not in _DESC:
-            continue
-        if sum(1 for rx in _DESC[t] if rx.search(desc or "")) >= 2:
-            out.append(t)
-    return out
+def desc_topics(desc: str, already: list[str], curated: bool = False) -> list[str]:
+    """Topics found only in the description. curated: the posting comes from a formal-methods board,
+    so one formal-methods term is enough."""
+    return [t for t in TOPICS if t not in already
+            and len({m.group().lower().rstrip("s") for m in _TOPIC_RX[t].finditer(desc or "")}) >= (1 if curated and t == "formal" else _DESC_MIN[t])]
 
 
 # ---------------------------------------------------------------------------
-# 3. Eligibility for people who already graduated (extra-curricular)
+# 3. Tier: how close is it to "formal methods + generative models"?
 # ---------------------------------------------------------------------------
 
-# Explicitly open to graduates.
-GRAD_STRONG = _rx([
-    r"recent(ly)?[- ]graduat", r"\bnew grad", r"graduated (with)?in the (last|past)", r"within \w+ (months|years?) (of|after|from) (your )?graduat",
-    r"(or|and) (have )?(recently )?(graduated|completed (your|a|their) (degree|studies|master))",
-    r"\bor (a )?recent graduate", r"post-?graduate internship", r"graduate (programme|program|scheme)",
-    r"young graduate", r"graduate trainee", r"\btraineeship", r"tirocini[oi]? extra-?curricular", r"extra-?curricular",
-    r"neo-?laureat", r"jeunes? dipl[oô]m", r"(?-i:\bV\.?\s?I\.?\s?E\b)", r"volontariat international",
-    r"freiwillige[sn]? praktikum", r"\bnach (dem|deinem|ihrem|abgeschlossenem) (studium|abschluss)", r"\babsolvent",
-    r"berufseinsteiger", r"net afgestudeerd", r"reci[eé]n (titulad|graduad|egresad)", r"rec[eé]m-?(licenciad|formad|graduad)",
-    r"no longer (a )?(enrolled )?student", r"not (be )?(currently )?enrolled", r"do not need to be (enrolled|a student)",
-    r"open to (students and )?(recent )?graduates", r"graduates (are )?(welcome|eligible)",
-    r"\bfirst job\b", r"no more than (one|1|two|2) years? of (professional )?experience",
-])
+TIERS = ["match", "formal", "reasoning", "genai", "hardware"]   # best first
 
-# Clearly requires being enrolled somewhere (curricular internship).
-STUDENT_ONLY = _rx([
-    r"currently (enrolled|pursuing|studying|attending|registered)", r"must be (a )?(current(ly)? )?(enrolled|pursuing|registered|student)",
-    r"(be|are) enrolled (in|at)", r"enrolled (in|at) (a|an) (accredited )?(university|college|bachelor|master|degree|program|higher)",
-    r"returning to (school|university|college|your (studies|degree|program))", r"return to (school|university|your studies)",
-    r"(at least )?one (more )?(semester|term|quarter|year) (of (study|school) )?remaining", r"remaining (semester|term)s? (of|in)",
-    r"(expected )?graduation (date )?(in|between|after|no earlier than|from)\b.{0,25}20(2[7-9]|3\d)",
-    r"graduating (in|between|after)\b.{0,20}20(2[7-9]|3\d)", r"class of 20(2[7-9])",
-    r"student status", r"enrolment certificate", r"proof of enrol?lment", r"current student",
-    r"convention de stage", r"convention tripartite", r"stage de fin d'[ée]tudes", r"\bstage de (m1|m2|master|l3|bac)",
-    r"en cours de (formation|cursus|scolarit|master|dipl[oô]me)", r"[ée]tudiant(e)?s? en (derni[eè]re ann[ée]e|master|[ée]cole|m1|m2|bac)",
-    r"pflichtpraktikum", r"immatrikul", r"eingeschrieben", r"werkstudent", r"working student",
-    r"\balternance\b", r"\bapprentissage\b", r"contrat d'apprentissage", r"\bapprenticeship",
-    r"tirocinio curriculare", r"iscritt[oaie] (a|al|ad|presso|ad un)", r"stageovereenkomst", r"ingeschreven",
-    r"convenio de pr[aá]cticas", r"matriculad[oa]", r"\bmaster'?s? thesis", r"\bthesis (student|work|project)",
-    r"masterarbeit", r"abschlussarbeit", r"examensarbete", r"afstudeer", r"\btfm\b",
-    r"ph\.?d\.? intern", r"(enrolled|registered) (in|as) a ph\.?d", r"currently a ph\.?d", r"current ph\.?d",
-])
 
-# Weak signal: asks for a degree that has already been obtained.
-GRAD_WEAK = _rx([
-    r"(hold|holding|have|completed|obtained|possess)(ing)? (a|an|your)? ?(master|msc|m\.sc|bachelor|degree|university degree)",
-    r"master'?s? degree (is )?(required|in hand)", r"(master|msc|bachelor)'?s?( degree)? (completed|obtained)",
-    r"titulaire d'un", r"dipl[oô]m[ée](e)? d'un", r"bac\s?\+\s?5 (obtenu|valid)", r"abgeschlossene[sn]? (studium|hochschulstudium|master)",
-    r"laurea (magistrale )?(conseguita|in)", r"in possesso (di|della) laurea",
-])
+def tier_of(tags: list[str], dtags: list[str] | None = None) -> str | None:
+    t = set(tags) | set(dtags or [])
+    ai = t & {"genai", "reasoning", "ml"}
+    if "formal" in t:
+        if "hardware" in t and "genai" not in t:
+            return "hardware"
+        return "match" if ai else "formal"
+    if "hardware" in t:
+        return None
+    if "reasoning" in t and t & {"genai", "ml"}:
+        return "reasoning"
+    if "genai" in t:
+        return "genai"
+    return None
 
-_FR_LOC = re.compile(r"\bfrance\b|paris|lyon|grenoble|sophia|rennes|lille|nantes|toulouse|marseille|nice|bordeaux|saclay|"
-                     r"palaiseau|montpellier|strasbourg|\bfr\b", re.I)
+
+_RESEARCHY = _rx([r"research", r"scientist", r"technical staff", r"open application", r"mathematic"])
+
+
+def keep(kind: str, tier: str | None, title: str = "") -> bool:
+    """Regular jobs are only useful to discover teams doing exactly this: keep the full matches whose
+    title is about formal methods or research, not every job of a company that mentions them."""
+    if kind != "team":
+        return tier is not None
+    tags = topics_of(title)
+    return tier == "match" and "hardware" not in tags and ("formal" in tags or bool(_RESEARCHY.search(title)))
+
+
+# ---------------------------------------------------------------------------
+# 4. Eligibility for a current PhD student
+# ---------------------------------------------------------------------------
+
+_PHD = r"(ph\.?\s?d\.?s?|doctoral|doctorate|doctorat)"
+PHD_OK = _rx([
+    rf"(enrolled|enrolment|enrollment|pursuing|studying|registered|working)\b[^.;]{{0,90}}\b{_PHD}",
+    rf"\b{_PHD}\W{{0,3}}\s?(students?|candidates?|interns?|internships?)\b",
+    rf"(internships?|interns?|stage|researcher)\b[^.;]{{0,40}}\b{_PHD}", rf"current(ly)?\b[^.;]{{0,30}}\b{_PHD}",
+    r"graduate students?\b", r"doctorant(e)?s?\b", r"dottorand",
+])
+NOT_PHD = _rx([
+    r"\bbs ?/? ?ms\b", r"\bundergrad(uate)?s? (student|intern|only)", r"\b(bachelor|master)'?s? (student|intern)", r"\bmasters?\b(?=[^\w]*(intern|student|amazon))",
+    r"stage de (m1|m2|master|l3|licence|fin d'[ée]tudes)", r"\bm2 internship", r"master'?s? thesis", r"\bmaster internship",
+    r"penultimate[- ]year", r"\bnew grad",
+])
+ENROLLED = _rx([
+    r"currently (enrolled|pursuing|studying|attending)", r"(must|should) be (currently )?(enrolled|a student)", r"enrolled (in|at)\b",
+    r"returning to (school|university|your (studies|degree|program))", r"convention de stage", r"student status", r"current student",
+])
 
 
 def _snippet(m, text):
@@ -232,31 +186,21 @@ def _snippet(m, text):
     return re.sub(r"\s+", " ", text[a:b]).strip()
 
 
-def eligibility(kind: str, title: str, desc: str, location: str = "") -> tuple[str, str]:
-    """Return (eligibility, reason). eligibility in {"graduates", "students", "unknown"}."""
-    title = title or ""
-    text = f"{title}\n{desc or ''}"
-    m = GRAD_STRONG.search(text)
-    if m:
-        return "graduates", _snippet(m, text)
-    m = STUDENT_ONLY.search(text)
-    if m:
-        return "students", _snippet(m, text)
-    if kind in ("phd", "graduate", "research", "junior"):
-        # PhD / graduate programmes / research-engineer posts / junior jobs never require enrolment.
-        return "graduates", f"{kind} position"
-    m = GRAD_WEAK.search(text)
-    if m:
-        return "graduates", _snippet(m, text)
-    if kind == "internship" and re.search(r"\bstage\b|stagiaire", text, re.I) and _FR_LOC.search(f"{location} {title}"):
-        return "students", "France: a 'stage' needs a convention de stage from a school"
-    if kind == "internship" and not desc:
-        return "unknown", "description not available"
-    return "unknown", ""
+def eligibility(kind: str, title: str, desc: str) -> tuple[str, str]:
+    """Return (eligibility, reason). The title wins over the description."""
+    if kind == "team":
+        return "unknown", "regular job: ask the team about internships"
+    title, desc = title or "", desc or ""
+    for label, rx, text in (("phd", PHD_OK, title), ("no", NOT_PHD, title), ("phd", PHD_OK, desc),
+                            ("no", NOT_PHD, desc), ("students", ENROLLED, desc)):
+        m = rx.search(text)
+        if m:
+            return label, _snippet(m, text)
+    return "unknown", "" if desc else "description not available"
 
 
 # ---------------------------------------------------------------------------
-# 4. Region (for the location filter)
+# 5. Region (for the location filter)
 # ---------------------------------------------------------------------------
 
 COUNTRIES = {
@@ -305,7 +249,7 @@ _NON_EU = re.compile(r"\b(usa|united states|canada|india|china|japan|singapore|i
                      r"pittsburgh|minneapolis|detroit|ann arbor|madison|columbus|nashville|charlotte|miami|"
                      r"taiwan|vietnam|philippines|egypt|turkey|t[üu]rkiye|uae|dubai|saudi|south africa|argentina|chile|"
                      r"colombia|malaysia|indonesia|thailand|pakistan|nigeria|kenya|morocco|tunisia|new zealand)\b|"
-                     r"san francisco|new york|seattle|austin|boston|bangalore|bengaluru|hyderabad|pune|chennai|beijing|"
+                     r"palo alto|mountain view|berkeley|oakland|washington,? d\.?c|redmond|san francisco|new york|nyc\b|boston hub|qatar|seattle|austin|boston|bangalore|bengaluru|hyderabad|pune|chennai|beijing|"
                      r"shanghai|shenzhen|tokyo|tel aviv|toronto|montreal|vancouver|sydney|s[ãa]o paulo|"
                      r",\s?(AL|AK|AZ|CA|CO|CT|DC|FL|GA|IL|IN|MA|MD|MI|MN|MO|NC|NJ|NY|OH|OR|PA|TX|UT|VA|WA|WI)\b", re.I)
 

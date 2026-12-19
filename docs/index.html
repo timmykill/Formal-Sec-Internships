@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud, Telco & Green Internships</title>
+<title>Formal Methods + Generative AI Internships</title>
 <style>
   :root { --fg:#111; --muted:#666; --line:#ddd; --bg:#fff; --alt:#f7f7f7; --link:#0645ad; --new:#0a7f3f;
           --ok:#0a7f3f; --no:#b33; --unk:#8a6d00; --th:#fff; --input:#fff; }
@@ -33,11 +33,11 @@
   td a:hover { text-decoration:underline; }
   .tag { display:inline-block; font-size:11px; padding:1px 6px; border:1px solid #888; border-radius:3px; margin:0 3px 2px 0; }
   .tag.d { border-style:dashed; opacity:.8; }
-  .tag.devops { border-color:#c60; color:#c60; } .tag.cloud { border-color:#36c; color:#36c; }
-  .tag.telco { border-color:#939; color:#939; } .tag.green { border-color:#2a7; color:#2a7; }
-  .tag.ml { border-color:#888; } .tag.research { border-color:#888; }
+  .tag.formal { border-color:#36c; color:#36c; } .tag.genai { border-color:#c60; color:#c60; }
+  .tag.reasoning { border-color:#939; color:#939; } .tag.pl { border-color:#2a7; color:#2a7; }
+  .fit { font-size:12px; white-space:nowrap; cursor:help; } .fit.match { color:var(--ok); font-weight:700; }
   .el { font-size:11px; font-weight:600; white-space:nowrap; cursor:help; }
-  .el.graduates { color:var(--ok); } .el.students { color:var(--no); } .el.unknown { color:var(--unk); }
+  .el.phd { color:var(--ok); } .el.no { color:var(--no); } .el.unknown, .el.students { color:var(--unk); }
   .kind { font-size:12px; color:var(--muted); white-space:nowrap; }
   .new { color:var(--new); font-weight:600; font-size:11px; margin-left:4px; }
   .muted { color:var(--muted); }
@@ -54,7 +54,7 @@
 </head>
 <body>
 <header>
-  <h1>Cloud · DevOps · Telco · Green computing — internships, graduate programmes & PhDs</h1>
+  <h1>Formal methods × generative models — internships</h1>
   <div class="sub" id="meta">Loading…</div>
 </header>
 
@@ -63,16 +63,16 @@
     <input type="text" id="q" placeholder="Search title / company / location">
     <select id="group">
       <option value="">All groups</option>
-      <option value="big">Big tech / industry</option>
-      <option value="cloud">Cloud / DevOps / infra</option>
-      <option value="telco">Telco</option>
-      <option value="green">Green / climate-tech</option>
-      <option value="research">Research labs</option>
-      <option value="portal">PhD / research portals</option>
-      <option value="programme">Graduate programmes</option>
+      <option value="prover">AI for proofs / verified code</option>
+      <option value="ailab">AI labs</option>
+      <option value="fm">Formal methods / program analysis</option>
+      <option value="big">Big tech</option>
+      <option value="research">Research institutes</option>
+      <option value="board">Community boards</option>
     </select>
     <select id="company"><option value="">All companies</option></select>
     <select id="region" title="Location">
+      <option value="">Everywhere</option>
       <option value="eu+">Europe + remote + unknown</option>
       <option value="europe">Europe only</option>
       <option value="remote">Remote</option>
@@ -88,34 +88,28 @@
       <option value="c:United Kingdom">United Kingdom</option>
       <option value="c:Nordics">Nordics</option>
       <option value="other">Outside Europe</option>
-      <option value="">Everywhere</option>
     </select>
-    <select id="elig" title="Can you apply after graduating?">
-      <option value="ok+unk">Open to graduates + unclear</option>
-      <option value="ok">Open to graduates only</option>
-      <option value="">All (incl. students-only)</option>
+    <select id="elig" title="Can a PhD student apply?">
+      <option value="ok+unk">Open to PhD students + unclear</option>
+      <option value="ok">Explicitly open to PhD students</option>
+      <option value="">All (incl. bachelor / master only)</option>
     </select>
     <label title="published in the last 7 days (postings whose publication date is unknown are left out)"><input type="checkbox" id="newonly"> posted ≤ 7 days</label>
     <span class="count" id="count"></span>
   </div>
   <div class="row">
-    <span class="lbl">Topics</span>
-    <label><input type="checkbox" class="tagf" value="devops" checked> devops</label>
-    <label><input type="checkbox" class="tagf" value="cloud" checked> cloud / infra</label>
-    <label><input type="checkbox" class="tagf" value="telco" checked> telco</label>
-    <label><input type="checkbox" class="tagf" value="green" checked> green</label>
-    <label><input type="checkbox" class="tagf" value="ml"> ml</label>
-    <label><input type="checkbox" class="tagf" value="research"> research</label>
-    <label><input type="checkbox" class="tagf" value="other"> other</label>
-    <label title="also match topics found only in the job description (dashed tags)"><input type="checkbox" id="usedesc" checked> incl. description</label>
+    <span class="lbl">Fit</span>
+    <label title="formal methods AND generative models / machine learning"><input type="checkbox" class="tierf" value="match" checked> ★ formal + AI</label>
+    <label title="formal methods, no AI mentioned"><input type="checkbox" class="tierf" value="formal" checked> formal methods</label>
+    <label title="LLMs for code or maths, reinforcement learning, reward models…"><input type="checkbox" class="tierf" value="reasoning" checked> LLM reasoning / code / RL</label>
+    <label title="anything else on generative models"><input type="checkbox" class="tierf" value="genai"> other generative AI</label>
+    <label title="chip design verification"><input type="checkbox" class="tierf" value="hardware"> hardware verification</label>
   </div>
   <div class="row">
     <span class="lbl">Position</span>
     <label><input type="checkbox" class="kindf" value="internship" checked> internship / stage</label>
-    <label><input type="checkbox" class="kindf" value="graduate" checked> graduate programme / trainee / VIE</label>
-    <label><input type="checkbox" class="kindf" value="phd" checked> PhD</label>
-    <label><input type="checkbox" class="kindf" value="research" checked> research engineer / predoc</label>
-    <label><input type="checkbox" class="kindf" value="junior"> junior job</label>
+    <label><input type="checkbox" class="kindf" value="fellowship" checked> fellowship / residency</label>
+    <label title="regular jobs in teams doing formal methods + AI: worth an email even if no internship is listed"><input type="checkbox" class="kindf" value="team"> jobs (teams to contact)</label>
   </div>
 </div>
 
@@ -123,10 +117,11 @@
 <table>
   <thead>
     <tr>
+      <th data-k="rank">Fit<span class="dir"></span></th>
       <th data-k="company">Company<span class="dir"></span></th>
       <th data-k="title">Title<span class="dir"></span></th>
       <th data-k="kind" class="hide-sm">Kind<span class="dir"></span></th>
-      <th data-k="elig">Graduates?<span class="dir"></span></th>
+      <th data-k="elig">PhD student?<span class="dir"></span></th>
       <th data-k="location" class="hide-sm">Location<span class="dir"></span></th>
       <th data-k="tags" class="hide-sm">Topics<span class="dir"></span></th>
       <th data-k="age">Posted<span class="dir"></span></th>
@@ -138,29 +133,22 @@
 
 <details>
   <summary>Check by hand — programmes and sites that can't be tracked automatically</summary>
-  <p class="muted" style="margin:8px 0">JavaScript-only career sites, sites that block GitHub's servers, and programmes with one call per year.</p>
-  <h3>Programmes open to graduates (no enrolment needed)</h3>
+  <p class="muted" style="margin:8px 0">Open calls, yearly programmes and sites that answer bots with a captcha.</p>
+  <h3>Teams on formal methods + AI without a job feed</h3>
   <ul>
-    <li><a href="https://www.esa.int/About_Us/Careers_at_ESA/Apply_now_to_the_ESA_Graduate_Trainee_Programme" target="_blank" rel="noopener">ESA Graduate Trainee Programme</a> (final-year master's or recent graduates, ESA member-state nationals) · <a href="https://jobs.esa.int/" target="_blank" rel="noopener">ESA job portal</a></li>
-    <li><a href="https://recruitment.jrc.ec.europa.eu/graduate-trainees" target="_blank" rel="noopener">JRC graduate trainees</a> (Ispra, Seville, Geel, Karlsruhe, Petten; energy, environment, AI)</li>
-    <li><a href="https://traineeships.ec.europa.eu/" target="_blank" rel="noopener">European Commission Blue Book traineeship</a> (two sessions a year, for graduates)</li>
-    <li><a href="https://eumetsat.int/careers-eumetsat/early-career-programme" target="_blank" rel="noopener">EUMETSAT early career programme</a></li>
-    <li><a href="https://mon-vie-via.businessfrance.fr/" target="_blank" rel="noopener">VIE — Volontariat International en Entreprise</a> (EU citizens 18–28, paid placements abroad with French companies)</li>
-    <li><a href="https://www.imec-int.com/work-at-imec/job-opportunities/phd-at-imec" target="_blank" rel="noopener">imec PhD positions</a> · <a href="https://www.imec-int.com/en/work-at-imec/master-thesis-internship" target="_blank" rel="noopener">imec internships</a> (Belgium / Netherlands)</li>
+    <li><a href="https://www.math.inc/careers" target="_blank" rel="noopener">Math, Inc.</a> · <a href="https://theorem.dev/careers/" target="_blank" rel="noopener">Theorem</a> · <a href="https://www.galois.com/careers" target="_blank" rel="noopener">Galois</a> (<a href="https://www.galois.com/roles/intern" target="_blank" rel="noopener">interns</a>) · <a href="https://www.symbolica.ai/careers" target="_blank" rel="noopener">Symbolica</a> · <a href="https://lean-lang.org/fro/" target="_blank" rel="noopener">Lean FRO</a> · <a href="https://pereq.eu/jobs/" target="_blank" rel="noopener">Pereq (formerly Cryspen)</a> · <a href="https://runtimeverification.com/careers" target="_blank" rel="noopener">Runtime Verification</a> · <a href="https://www.trust-in-soft.com/careers" target="_blank" rel="noopener">TrustInSoft</a></li>
   </ul>
-  <h3>Remote, paid open-source programmes</h3>
+  <h3>Research institutes and programmes</h3>
   <ul>
-    <li><a href="https://mentorship.lfx.linuxfoundation.org/" target="_blank" rel="noopener">LFX Mentorship</a> — CNCF / Kubernetes ecosystem projects (<a href="https://github.com/cncf/mentoring" target="_blank" rel="noopener">CNCF mentoring</a>)</li>
-    <li><a href="https://www.outreachy.org/" target="_blank" rel="noopener">Outreachy</a> — remote internships, eligibility is not tied to being a student</li>
-    <li><a href="https://summerofcode.withgoogle.com/" target="_blank" rel="noopener">Google Summer of Code</a> — open to students and to people new to open source</li>
+    <li><a href="https://cis.mpg.de/internships" target="_blank" rel="noopener">Max Planck CS internships</a> (incl. MPI-SWS) · <a href="https://software.imdea.org/careers/call-for-internships/" target="_blank" rel="noopener">IMDEA Software internships</a> · <a href="https://career.cispa.de/jobs" target="_blank" rel="noopener">CISPA</a> · <a href="https://frama-c.com/html/jobs.html" target="_blank" rel="noopener">CEA List / Frama-C</a> · <a href="https://www.matsprogram.org/apply" target="_blank" rel="noopener">MATS</a> (AI safety) · <a href="https://aria.org.uk/opportunity-spaces/trust-everything-everywhere/safeguarded-ai/" target="_blank" rel="noopener">ARIA Safeguarded AI</a></li>
   </ul>
   <h3>Career sites to search by hand</h3>
   <ul>
-    <li>Telco: <a href="https://jobs.ericsson.com/careers" target="_blank" rel="noopener">Ericsson jobs</a> (<a href="https://www.ericsson.com/en/careers/students-early-careers/internships" target="_blank" rel="noopener">early careers</a>) · <a href="https://orange.jobs/" target="_blank" rel="noopener">Orange</a> · <a href="https://careers.qualcomm.com/careers?query=intern" target="_blank" rel="noopener">Qualcomm</a></li>
-    <li>Tech: <a href="https://jobs.careers.microsoft.com/global/en/search?q=cloud%20intern" target="_blank" rel="noopener">Microsoft</a></li>
-    <li>Research / PhD: <a href="https://emploi.cnrs.fr/" target="_blank" rel="noopener">CNRS</a> · <a href="https://itlisbon.recruiterbox.com" target="_blank" rel="noopener">Instituto de Telecomunicações (Lisbon)</a> · <a href="https://www.findaphd.com/" target="_blank" rel="noopener">FindAPhD</a> · <a href="https://www.academictransfer.com/en/" target="_blank" rel="noopener">AcademicTransfer (NL)</a> · <a href="https://academicpositions.com/" target="_blank" rel="noopener">Academic Positions</a></li>
-    <li>LinkedIn searches (EU): <a href="https://www.linkedin.com/jobs/search/?keywords=graduate%20devops&location=European%20Union" target="_blank" rel="noopener">graduate devops</a> · <a href="https://www.linkedin.com/jobs/search/?keywords=graduate%20cloud%20engineer&location=European%20Union" target="_blank" rel="noopener">graduate cloud</a> · <a href="https://www.linkedin.com/jobs/search/?keywords=telecom%20graduate%20programme&location=European%20Union" target="_blank" rel="noopener">telecom graduate programme</a> · <a href="https://www.linkedin.com/jobs/search/?keywords=green%20software%20OR%20sustainable%20computing&location=European%20Union" target="_blank" rel="noopener">green software</a></li>
-    <li>Welcome to the Jungle: <a href="https://www.welcometothejungle.com/en/jobs?query=devops%20intern" target="_blank" rel="noopener">devops intern</a> · <a href="https://www.welcometothejungle.com/en/jobs?query=VIE%20cloud" target="_blank" rel="noopener">VIE cloud</a></li>
+    <li><a href="https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?q=formal%20verification%20intern" target="_blank" rel="noopener">NVIDIA</a> · <a href="https://apply.careers.microsoft.com/careers?query=research%20intern" target="_blank" rel="noopener">Microsoft</a> · <a href="https://www.metacareers.com/jobs?q=research%20scientist%20intern" target="_blank" rel="noopener">Meta</a> · <a href="https://jobs.apple.com/en-us/search?search=formal%20verification" target="_blank" rel="noopener">Apple</a></li>
+  </ul>
+  <h3>Where these jobs get announced first</h3>
+  <ul>
+    <li><a href="https://jobs.typetheoryforall.com/" target="_blank" rel="noopener">FVjobs</a> · <a href="https://leanprover.zulipchat.com/#narrow/channel/284757-job-postings" target="_blank" rel="noopener">Lean Zulip #job postings</a> · <a href="https://rocq-prover.zulipchat.com/#narrow/channel/432274-Jobs" target="_blank" rel="noopener">Rocq Zulip #Jobs</a> · <a href="https://discourse.rocq-prover.org/tag/jobs" target="_blank" rel="noopener">Rocq Discourse</a></li>
   </ul>
 </details>
 
@@ -171,9 +159,10 @@
 
 <footer>
   Updated every morning by GitHub Actions. Titles are matched by keywords, so some off-topic postings appear on purpose.
-  “Graduates?” is read from the job description: <b class="el graduates">graduates</b> = explicitly open to graduates (or a PhD / graduate programme / research post),
-  <b class="el students">students</b> = asks for current enrolment (convention de stage, Pflichtpraktikum, “currently enrolled”…),
-  <b class="el unknown">unclear</b> = nothing found. Hover the label to see the phrase it was based on, and always check the posting.
+  <b>★</b> = formal methods and generative models / ML in the same posting.
+  “PhD student?” is read from the posting: <b class="el phd">yes</b> = mentions PhD students, <b class="el students">enrolled</b> = asks for enrolment without saying at which level,
+  <b class="el no">no</b> = bachelor / master only, <b class="el unknown">unclear</b> = nothing found. Hover the label to see the phrase it was based on, and always check the posting.
+  Part of the data comes from <a href="https://github.com/typetheoryforall/FVjobs">FVjobs</a> (CC0).
   Dashed topic tags come from the description only. “Posted” is the publication date given by the career site;
   “seen …” means the site gives no date and it is the day the tracker first found the posting. The page reloads the data by itself when a new update is published.
 </footer>
@@ -182,13 +171,17 @@
 (async function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const KIND = {internship:'internship', graduate:'graduate prog.', phd:'PhD', research:'research eng.', junior:'junior'};
-  const ELIG = {graduates:'graduates', students:'students only', unknown:'unclear'};
-  let jobs = [], started = '', generatedAt = null, sortKey = 'age', sortDir = -1;
+  const KIND = {internship:'internship', fellowship:'fellowship', team:'job'};
+  const ELIG = {phd:'yes', students:'enrolled', no:'no', unknown:'unclear'};
+  const TIER = {match:['★ formal + AI','formal methods and generative models / ML'], formal:['formal','formal methods'],
+                reasoning:['reasoning','LLMs for code / maths, RL, reward models'], genai:['gen. AI','generative models'],
+                hardware:['hardware','chip design verification']};
+  const RANK = Object.keys(TIER);
+  let jobs = [], started = '', generatedAt = null, sortKey = 'rank', sortDir = 1;
 
   // remember filters per browser (optional convenience)
-  const store = { get(k){ try { return JSON.parse(localStorage.getItem('f:'+k)); } catch(e){ return null; } },
-                  set(k,v){ try { localStorage.setItem('f:'+k, JSON.stringify(v)); } catch(e){} } };
+  const store = { get(k){ try { return JSON.parse(localStorage.getItem('fm:'+k)); } catch(e){ return null; } },
+                  set(k,v){ try { localStorage.setItem('fm:'+k, JSON.stringify(v)); } catch(e){} } };
   const inputs = [...document.querySelectorAll('.controls input, .controls select')].filter(x => x.id !== 'q');
   inputs.forEach((x, i) => { const v = store.get(x.id || x.className + x.value); if (v !== null) { if (x.type === 'checkbox') x.checked = v; else x.value = v; } });
   const save = () => inputs.forEach(x => store.set(x.id || x.className + x.value, x.type === 'checkbox' ? x.checked : x.value));
@@ -198,11 +191,6 @@
   // publication date if known; otherwise the day the tracker first saw it (unless it was there from day one)
   const ageOf = j => j.posted || (j.first_seen > started ? j.first_seen : '');
   const isNew = j => { const a = ageOf(j); return !!a && a >= isoDaysAgo(7); };
-  const effTags = (j, usedesc) => {
-    const t = (j.tags || []).filter(x => x !== 'other').concat(usedesc ? (j.dtags || []) : []);
-    return t.length ? t : ['other'];
-  };
-
   function fillCompanies() {
     const sel = $('#company'), cur = sel.value || store.get('company') || '';
     sel.length = 1;
@@ -215,7 +203,7 @@
     const data = await fetch('data/jobs.json?' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => null);
     if (!data || data.generated_at === generatedAt) return false;
     generatedAt = data.generated_at;
-    jobs = (data.jobs || []).map(j => ({...j, age: '', posted: /^\d{4}-\d\d-\d\d$/.test(j.posted || '') ? j.posted : null}));
+    jobs = (data.jobs || []).map(j => ({...j, age: '', rank: RANK.indexOf(j.tier), posted: /^\d{4}-\d\d-\d\d$/.test(j.posted || '') ? j.posted : null}));
     started = data.started || jobs.reduce((m, j) => (!m || j.first_seen < m ? j.first_seen : m), '');
     jobs.forEach(j => j.age = ageOf(j) || ('0000 ' + j.first_seen));
     $('#meta').textContent = `${jobs.length} postings · last update ${generatedAt ? new Date(generatedAt).toLocaleString() : 'n/a'}`;
@@ -235,15 +223,14 @@
     save();
     const q = $('#q').value.trim().toLowerCase();
     const g = $('#group').value, c = $('#company').value, r = $('#region').value, e = $('#elig').value;
-    const tags = [...document.querySelectorAll('.tagf:checked')].map(x => x.value);
+    const tiers = [...document.querySelectorAll('.tierf:checked')].map(x => x.value);
     const kinds = [...document.querySelectorAll('.kindf:checked')].map(x => x.value);
-    const newonly = $('#newonly').checked, usedesc = $('#usedesc').checked;
+    const newonly = $('#newonly').checked;
 
     let rows = jobs.filter(j => {
-      const t = effTags(j, usedesc);
       return (!g || j.group === g) && (!c || j.company.split(' · ')[0] === c) &&
-        t.some(x => tags.includes(x)) && kinds.includes(j.kind) && regionOk(j, r) &&
-        (!e || (e === 'ok' ? j.elig === 'graduates' : j.elig !== 'students')) &&
+        tiers.includes(j.tier) && kinds.includes(j.kind) && regionOk(j, r) &&
+        (!e || (e === 'ok' ? j.elig === 'phd' : j.elig !== 'no')) &&
         (!newonly || isNew(j)) &&
         (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q));
     });
@@ -251,15 +238,16 @@
       let x = a[sortKey], y = b[sortKey];
       if (Array.isArray(x)) { x = x.join(','); y = y.join(','); }
       x = (x ?? '').toString().toLowerCase(); y = (y ?? '').toString().toLowerCase();
-      return (x < y ? -1 : x > y ? 1 : 0) * sortDir || a.company.localeCompare(b.company);
+      return (x < y ? -1 : x > y ? 1 : 0) * sortDir || (a.age < b.age ? 1 : a.age > b.age ? -1 : 0) || a.company.localeCompare(b.company);
     });
     $('#rows').innerHTML = rows.map(j => `<tr>
+      <td><span class="fit ${esc(j.tier)}" title="${esc((TIER[j.tier] || [])[1])}">${esc((TIER[j.tier] || [j.tier])[0])}</span></td>
       <td>${esc(j.company)}</td>
       <td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew(j) ? '<span class="new">NEW</span>' : ''}</td>
       <td class="hide-sm"><span class="kind">${esc(KIND[j.kind] || j.kind)}</span></td>
       <td><span class="el ${esc(j.elig)}" title="${esc(j.elig_why || '')}">${esc(ELIG[j.elig] || j.elig)}</span></td>
       <td class="hide-sm">${esc(j.location) || '<span class="muted">—</span>'}</td>
-      <td class="hide-sm">${(j.tags || []).filter(t => t !== 'other' || !(usedesc && (j.dtags || []).length)).map(t => `<span class="tag ${t}">${t}</span>`).join('')}${usedesc ? (j.dtags || []).map(t => `<span class="tag d ${t}" title="from the description">${t}</span>`).join('') : ''}</td>
+      <td class="hide-sm">${(j.tags || []).map(t => `<span class="tag ${t}">${t}</span>`).join('')}${(j.dtags || []).map(t => `<span class="tag d ${t}" title="from the description">${t}</span>`).join('')}</td>
       <td style="white-space:nowrap">${j.posted ? esc(j.posted) : `<span class="muted" title="${j.first_seen > started ? 'no publication date on the site: first seen by the tracker' : 'no publication date on the site; already listed when tracking started'}">seen ${esc(j.first_seen)}</span>`}</td>
     </tr>`).join('');
     $('#count').textContent = `${rows.length} shown`;

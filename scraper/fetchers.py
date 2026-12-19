@@ -23,7 +23,7 @@ log = logging.getLogger("fetchers")
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
-TIMEOUT = 40
+TIMEOUT = (10, 40)   # connect, read
 
 _session = requests.Session()
 _session.headers.update({
@@ -118,7 +118,7 @@ def parse_date(value):
 
 def greenhouse(cfg):
     def one(slug):
-        data = _get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=false").json()
+        data = _get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true").json()
         jobs = data.get("jobs")
         if jobs is None:
             raise SourceError("no jobs key")
@@ -129,7 +129,7 @@ def greenhouse(cfg):
         deps = " ".join(d.get("name", "") for d in j.get("departments", []) or [])
         out.append(_post_item(j.get("title"), j.get("absolute_url"),
                               (j.get("location") or {}).get("name", ""),
-                              (j.get("first_published") or j.get("updated_at") or "")[:10], deps,
+                              (j.get("first_published") or j.get("updated_at") or "")[:10], deps, _text(_html.unescape(j.get("content") or "")),
                               detail=("greenhouse", slug, j.get("id"))))
     return out, f"slug={slug}"
 
@@ -343,9 +343,9 @@ def amazon(cfg):
     found = {}
     for q in queries:
         offset = 0
-        for _ in range(15):
+        for _ in range(cfg.get("max_pages", 15)):
             data = _get(f"https://www.amazon.jobs/en/search.json?base_query={quote(q)}"
-                        f"&offset={offset}&result_limit=100&sort=recent").json()
+                        f"&offset={offset}&result_limit=100&sort={cfg.get('sort', 'recent')}").json()
             jobs = data.get("jobs")
             if jobs is None:
                 raise SourceError("no jobs key")
@@ -440,7 +440,7 @@ def google(cfg):
     queries = cfg.get("queries") or ["intern"]
     found = {}
     for q in queries:
-        for page in range(1, 15):
+        for page in range(1, cfg.get("max_pages", 14) + 1):
             url = ("https://www.google.com/about/careers/applications/jobs/results"
                    f"?q={quote(q)}&page={page}")
             html = _get(url, headers={"Accept": "text/html"}).text
@@ -780,6 +780,8 @@ def link_scan(cfg):
             if len(text) < cfg.get("min_len", 8) or len(text) > 300:
                 continue
             full = urljoin(page, href).split("#")[0]
+            if not cfg.get("keep_query") and "?" in full and "{q}" in str(cfg["url"]):
+                full = full.split("?")[0]   # the search terms may be echoed in the link
             # nearby text (card) often holds location / employer / contract type
             card = a.find_parent(["article", "li", "tr"]) or a.parent
             ctx = card.get_text(" ", strip=True)[:600] if card else ""
@@ -834,8 +836,69 @@ def vie(cfg):
 
 
 # ---------------------------------------------------------------------------
+# Formal-methods community boards
+# ---------------------------------------------------------------------------
+
+def fvjobs(cfg):
+    """FVjobs (jobs.typetheoryforall.com): curated list of formal-verification jobs, CC0 data."""
+    jobs = _get(cfg["url"]).json().get("jobs")
+    if jobs is None:
+        raise SourceError("no jobs key")
+    hints = {"intern": "internship"}
+    out = []
+    for j in jobs:
+        about = " ".join([j.get("notes") or "", ", ".join(j.get("stack") or []), ", ".join(j.get("domain") or [])])
+        if j.get("category") == "ai-for-proof":
+            about += " | AI for proofs: language models, generative AI"
+        elif j.get("category") == "hardware":
+            about += " | hardware design, design verification"
+        loc = j.get("location") or ""
+        if str(j.get("remote") or "").startswith("remote") and "remote" not in loc.lower():
+            loc = f"{loc} (Remote)".strip()
+        item = _post_item(j.get("role"), j.get("url"), loc, j.get("posted"))
+        item.update(company_override=j.get("company"), kind_hint=hints.get(j.get("seniority")), about=about,
+                    skip=j.get("seniority") in ("phd", "postdoc"))
+        out.append(item)
+    return [x for x in out if not x["skip"]], "CC0 data"
+
+
+def _too_old(date, cfg):
+    return bool(date) and date < _days_ago(cfg.get("max_age_days", 365))
+
+
+def discourse(cfg):
+    host = cfg["host"]
+    topics = (_get(f"https://{host}/tag/{cfg['tag']}.json").json().get("topic_list") or {}).get("topics")
+    if topics is None:
+        raise SourceError("no topic_list")
+    out = []
+    for t in topics:
+        posted = parse_date(t.get("created_at"))
+        if not _too_old(posted, cfg):
+            out.append(_post_item(t.get("title"), f"https://{host}/t/{t['id']}", "", posted,
+                                  detail=("discourse", host, t["id"])))
+    return out, f"{len(topics)} threads"
+
+
+# ---------------------------------------------------------------------------
 # Job descriptions (called only for postings that passed the title filter)
 # ---------------------------------------------------------------------------
+
+# Sites behind a captcha or a login: don't download them.
+_NO_FETCH = re.compile(r"myworkdayjobs\.com|linkedin\.com|airtable\.com|indeed\.", re.I)
+
+
+def _job_ld(soup):
+    for tag in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = _json.loads(tag.string or "")
+        except ValueError:
+            continue
+        for d in data if isinstance(data, list) else [data]:
+            if isinstance(d, dict) and d.get("@type") == "JobPosting":
+                return d
+    return None
+
 
 def fetch_detail(item):
     """Download what the job list doesn't give us. Returns {"desc", "location", "posted"} (values may be empty)."""
@@ -876,15 +939,25 @@ def fetch_detail(item):
         it = items[0]
         out["desc"] = _text(" ".join(str(it.get(k) or "") for k in
                                      ("ExternalDescriptionStr", "ExternalQualificationsStr", "ExternalResponsibilitiesStr")))
+    elif kind == "discourse":
+        _, host, tid = d
+        posts = (_get(f"https://{host}/t/{tid}.json").json().get("post_stream") or {}).get("posts") or [{}]
+        out["desc"] = _text(posts[0].get("cooked"))
     else:
         # generic: download the posting page itself
         url = item.get("url", "").split("#")[0]
-        if not url.startswith("http"):
+        if not url.startswith("http") or _NO_FETCH.search(url):
             return out
         r = _get(url, headers={"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
         if "html" not in r.headers.get("Content-Type", "html"):
             return out
         soup = BeautifulSoup(r.text, "lxml")
+        ld = _job_ld(soup)
+        if ld:   # schema.org JobPosting: cleaner than the page text, and present on JavaScript-only sites
+            out["desc"] = _text(ld.get("description"))[:40000]
+            out["posted"] = parse_date(ld.get("datePosted"))
+            if len(out["desc"]) > 200:
+                return out
         for t in soup(["script", "style", "nav", "footer", "header", "noscript"]):
             t.decompose()
         main = soup.find("main") or soup.find("article") or soup.body or soup
@@ -919,4 +992,6 @@ FETCHERS = {
     "pinpoint": pinpoint,
     "link_scan": link_scan,
     "vie": vie,
+    "fvjobs": fvjobs,
+    "discourse": discourse,
 }
