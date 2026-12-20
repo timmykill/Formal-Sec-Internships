@@ -25,6 +25,8 @@ class Kind(unittest.TestCase):
             ("Finance Fellow - Human Frontier Collective", None),
             ("Legal Operations Intern", None),
             ("PhD Position F/M Code and Proof Generation with Large Language Models", None),
+            ("Ph.D. student in Formal Methods and Design Automation for Cryptography", None),
+            ("PhD Student Researcher Intern, Formal Methods", "internship"),
             ("Postdoc in proof automation", None),
             ("Internal Event Manager - Paris", None),
         ]:
@@ -46,6 +48,19 @@ class Tier(unittest.TestCase):
         self.assertIsNone(tier("PCBA Engineer", "Experience with SMT manufacturing and Lean Six Sigma, lean startup"))
         self.assertIsNone(tier("Quality Engineer", "lean on us to solve it, formal education"))
 
+    def test_security(self):
+        self.assertEqual(tier("Research Intern, Formal Verification of Cryptographic Protocols"), "security")
+        self.assertEqual(tier("Stage - Méthodes formelles pour la cybersécurité"), "security")
+        self.assertEqual(tier("Intern", "Verify cryptography with EasyCrypt and Jasmin"), "security")
+        self.assertEqual(tier("Formal Verification Intern, Hardware Security"), "security")
+        # with AI it stays a full match, and keeps the topic so that the page can list it under both
+        self.assertEqual(tier("LLM agents for formal verification of smart contracts, intern"), "match")
+        self.assertIn("security", topics_of("LLM agents for formal verification of smart contracts, intern"))
+        # security without formal methods is not tracked, and boilerplate is not security
+        self.assertIsNone(tier("Security Research Internship", "vulnerabilities, smart contracts"))
+        self.assertEqual(tier("Stage : Modélisation formelle de la couche de sécurité du protocole RaSTA", "méthodes formelles, preuve de programmes"), "formal")
+        self.assertEqual(tier("Intern - Formal Methods", "Social security number, security clearance, job security"), "formal")
+
     def test_hardware(self):
         self.assertEqual(tier("Formal Verification Engineer Intern", "RTL, SystemVerilog, UVM"), "hardware")
         self.assertIsNone(tier("Design Verification Intern", "UVM"))
@@ -53,6 +68,7 @@ class Tier(unittest.TestCase):
     def test_teams(self):
         self.assertTrue(keep("team", "match", "Research Engineer, Formal Methods"))
         self.assertFalse(keep("team", "match", "Executive Assistant to CEO"))
+        self.assertTrue(keep("team", "security", "Formal Methods Engineer, Cryptography"))
         self.assertFalse(keep("team", "formal", "Formal Methods Engineer"))
 
 

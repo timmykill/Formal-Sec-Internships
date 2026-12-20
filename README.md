@@ -2,21 +2,26 @@
 
 Fetches internships every morning from ~50 companies, labs and community boards, and publishes them as a filterable
 table on GitHub Pages. It looks for teams that use **formal methods together with generative models**: LLMs that write
-proofs, verified code generation, formal feedback in the training loop. It is written for somebody who is
+proofs, verified code generation, formal feedback in the training loop. **Formal methods applied to security and
+cryptography** are tracked as a second category. It is written for somebody who is
 **currently a PhD student**.
 
 ## What it shows
 
 - **Fit**, best first:
   - `★ formal + AI` (`match`): formal methods and generative models / ML in the same posting
+  - `formal + security` (`security`): formal methods applied to security or cryptography. A `match` that is also about
+    security is listed under both
   - `formal`: formal methods only
   - `reasoning`: LLMs for code or maths, reinforcement learning, reward models
   - `genai`: any other internship on generative models (hidden by default)
   - `hardware`: verification of chip designs (hidden by default)
 - **Position**: internship · fellowship / residency · *job*. Jobs are kept only when they are a full match on formal
-  methods + AI, and are hidden by default: they tell which teams exist and are worth an email.
+  methods + AI or security, and are hidden by default: they tell which teams exist and are worth an email.
   PhD positions, postdocs and apprenticeships are dropped.
 - **PhD student?**: `yes` / `enrolled` / `no` (bachelor or master only) / `unclear`, with the matched phrase on hover.
+- **hide** at the end of a row removes a posting from the list; *Show hidden / Hide hidden* brings the hidden ones back,
+  greyed out, with an *unhide* button. The list is kept in the browser (`localStorage`), not shared between devices.
 
 ## How it works
 
@@ -26,7 +31,7 @@ GitHub Actions (cron) -> python -m scraper -> docs/data/*.json -> git commit -> 
 
 - `scraper/sources.py` — where to look, and with which backend.
 - `scraper/fetchers.py` — one fetcher per backend (Greenhouse, Lever, Ashby, Workable, Amazon, Google, IBM, generic
-  `link_scan`, the FVjobs board, Discourse forums), plus `fetch_detail()` for descriptions.
+  `link_scan`, the FVjobs and IACR boards, Discourse forums), plus `fetch_detail()` for descriptions.
 - `scraper/classify.py` — keyword rules for position, topics, fit, eligibility and region.
 - `scraper/run.py` — runs the sources in parallel, classifies, drops what is off topic, removes duplicates between
   boards and company sites, and keeps old postings from sources that failed today.

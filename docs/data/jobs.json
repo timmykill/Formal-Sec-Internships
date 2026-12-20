@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T11:50:29+00:00",
+ "generated_at": "2026-12-20T12:25:59+00:00",
  "profile": "formal-methods+genai",
  "started": "2026-12-19",
- "count": 144,
+ "count": 158,
  "jobs": [
   {
    "id": "0fe9be7c3e19",
@@ -29,7 +29,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "8d10d2413288",
@@ -58,7 +58,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1494e9e0b43e",
@@ -84,7 +84,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "ce10ebc0262a",
@@ -113,7 +113,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "45c0d90aa8b3",
@@ -140,7 +140,33 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
+  },
+  {
+   "id": "c5ade6252ed8",
+   "company": "Atalanta",
+   "group": "prover",
+   "title": "Formal Methods Engineer",
+   "location": "Washington D.C.",
+   "url": "https://jobs.ashbyhq.com/atalanta/88df9536-3cee-4c89-a323-c413b58d5d86",
+   "posted": "2026-12-15",
+   "kind": "team",
+   "tags": [
+    "formal"
+   ],
+   "via": "ashby",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "reasoning"
+   ],
+   "tier": "match",
+   "desc_len": 5482,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
   },
   {
    "id": "fa1d72218db3",
@@ -165,7 +191,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "f03429c270f4",
@@ -191,7 +217,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b1d63995ebcc",
@@ -219,7 +245,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "da12c322d909",
@@ -245,7 +271,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "6045c9205dfb",
@@ -271,7 +297,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "a5642c3dbc5d",
@@ -289,15 +315,16 @@
    "elig": "unknown",
    "elig_why": "regular job: ask the team about internships",
    "dtags": [
+    "security",
     "ml"
    ],
    "tier": "match",
-   "desc_len": 9759,
+   "desc_len": 9782,
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "02522bb6d895",
@@ -325,7 +352,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b59f71dc78b0",
@@ -353,7 +380,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "0ba29cc4c80b",
@@ -382,7 +409,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "8c2434484f70",
@@ -411,7 +438,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "fc8bbb838d5e",
@@ -438,7 +465,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "ee10659aee56",
@@ -464,7 +491,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "2c97b8e0a1e7",
@@ -492,7 +519,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "5ed00ed5a1ed",
@@ -504,6 +531,7 @@
    "posted": "2026-08-31",
    "kind": "team",
    "tags": [
+    "security",
     "ml"
    ],
    "via": "fvjobs",
@@ -518,7 +546,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "af6374c21672",
@@ -545,7 +573,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c7a542ba92b2",
@@ -572,7 +600,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "31c55a861d23",
@@ -584,6 +612,7 @@
    "posted": "2026-09-01",
    "kind": "team",
    "tags": [
+    "security",
     "ml"
    ],
    "via": "fvjobs",
@@ -599,7 +628,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "e4d39c311612",
@@ -627,7 +656,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "10627e252c3b",
@@ -654,7 +683,33 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
+  },
+  {
+   "id": "d59a9cf95447",
+   "company": "FVjobs · Anthropic",
+   "group": "board",
+   "title": "Research Engineer, Code RL (Reinforcement Learning)",
+   "location": "San Francisco, CA; New York, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5254364008",
+   "posted": "2026-06-11",
+   "kind": "team",
+   "tags": [
+    "reasoning"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal"
+   ],
+   "tier": "match",
+   "desc_len": 137,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
   },
   {
    "id": "ec3c6dcde6f3",
@@ -679,7 +734,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "038ad9c4b58e",
@@ -705,7 +760,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b74f28ba5dd1",
@@ -731,7 +786,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "24304177b33f",
@@ -749,14 +804,16 @@
    "via": "fvjobs",
    "elig": "unknown",
    "elig_why": "regular job: ask the team about internships",
-   "dtags": [],
+   "dtags": [
+    "security"
+   ],
    "tier": "match",
    "desc_len": 194,
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "17540be0c68d",
@@ -782,7 +839,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "f48cd62214a0",
@@ -807,7 +864,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "0532be495670",
@@ -833,7 +890,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "940e74f083b8",
@@ -852,6 +909,7 @@
    "elig_why": "",
    "dtags": [
     "formal",
+    "security",
     "genai",
     "reasoning",
     "pl"
@@ -862,7 +920,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "39303f526834",
@@ -888,7 +946,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1d0993d89cf9",
@@ -915,7 +973,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "f504ef153b83",
@@ -940,7 +998,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "2438f849849f",
@@ -967,7 +1025,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "818af806ee4d",
@@ -994,7 +1052,7 @@
    "country": "Switzerland",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "de8e77dd9702",
@@ -1021,7 +1079,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "0a43999db54f",
@@ -1047,7 +1105,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "23a1301c70d5",
@@ -1074,7 +1132,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "7d928e3da457",
@@ -1101,7 +1159,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c5f1378dba1b",
@@ -1127,7 +1185,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "223765cf606d",
@@ -1154,7 +1212,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "3aac65c993b9",
@@ -1180,7 +1238,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "0fe776000c8b",
@@ -1206,7 +1264,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "9e5aafd5598f",
@@ -1218,6 +1276,7 @@
    "posted": "2026-12-01",
    "kind": "internship",
    "tags": [
+    "security",
     "ml",
     "hardware"
    ],
@@ -1234,7 +1293,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1b5e6957c995",
@@ -1261,7 +1320,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1773bc2e1a7e",
@@ -1286,7 +1345,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b0b5c8f2b6ea",
@@ -1311,7 +1370,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1b29a92cdb4f",
@@ -1338,7 +1397,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "51c19ca18732",
@@ -1365,7 +1424,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "fee0866e5e46",
@@ -1393,7 +1452,7 @@
    "country": "Switzerland",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1d45925b7cc0",
@@ -1418,7 +1477,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b8208fc4d649",
@@ -1445,7 +1504,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "62858a0d9a48",
@@ -1472,7 +1531,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "a387fdb3dac0",
@@ -1499,7 +1558,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "7562534693cb",
@@ -1525,7 +1584,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c797d3d5d78c",
@@ -1551,7 +1610,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "182a386f1df9",
@@ -1578,7 +1637,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c313d99ec13f",
@@ -1605,7 +1664,7 @@
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "04da3a068825",
@@ -1631,7 +1690,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "474f50b6315f",
@@ -1642,7 +1701,9 @@
    "url": "https://jobs.ashbyhq.com/SASH/8407d60d-ea29-4414-834a-998343af4863",
    "posted": "2026-09-22",
    "kind": "team",
-   "tags": [],
+   "tags": [
+    "security"
+   ],
    "via": "fvjobs",
    "elig": "unknown",
    "elig_why": "regular job: ask the team about internships",
@@ -1656,7 +1717,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "3daa66efdf44",
@@ -1678,12 +1739,12 @@
     "genai"
    ],
    "tier": "match",
-   "desc_len": 7709,
+   "desc_len": 7691,
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "7bf230db3562",
@@ -1708,7 +1769,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b0f3cf789980",
@@ -1734,7 +1795,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1d21d59e9fe5",
@@ -1759,7 +1820,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "7ff719e75dc8",
@@ -1784,7 +1845,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "133ac0a71a0d",
@@ -1810,7 +1871,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b0807d96da23",
@@ -1838,7 +1899,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "2989ab86a38c",
@@ -1863,7 +1924,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "4b6d38fdcc9e",
@@ -1891,7 +1952,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "700fd969262d",
@@ -1918,7 +1979,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "39d52d2c6374",
@@ -1944,7 +2005,33 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
+  },
+  {
+   "id": "580b46bde866",
+   "company": "Galois",
+   "group": "sec",
+   "title": "Principal Scientist",
+   "location": "Portland, United States",
+   "url": "https://apply.workable.com/galois/j/165CC05D51/",
+   "posted": "2026-04-13",
+   "kind": "team",
+   "tags": [],
+   "via": "workable",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal",
+    "security",
+    "ml"
+   ],
+   "tier": "match",
+   "desc_len": 6505,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
   },
   {
    "id": "578274cff671",
@@ -1970,7 +2057,35 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
+  },
+  {
+   "id": "faa23e4753ea",
+   "company": "Google / DeepMind",
+   "group": "big",
+   "title": "Senior Research Engineer, Formal Solvers and AI Chip Design",
+   "location": "Zürich, Switzerland",
+   "url": "https://www.google.com/about/careers/applications/jobs/results/84195066712597190-senior-research-engineer-formal-solvers-and-ai-chip-design",
+   "posted": null,
+   "kind": "team",
+   "tags": [
+    "ml"
+   ],
+   "via": "google",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal",
+    "genai",
+    "hardware"
+   ],
+   "tier": "match",
+   "desc_len": 5439,
+   "region": "europe",
+   "country": "Switzerland",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
   },
   {
    "id": "5ab7f9f6f021",
@@ -1998,7 +2113,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "680d450ecc44",
@@ -2024,7 +2139,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "8270d12c88f4",
@@ -2050,7 +2165,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "34aee2ec2114",
@@ -2077,7 +2192,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "68cb0cc76914",
@@ -2105,7 +2220,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "a4e55ad086ba",
@@ -2132,7 +2247,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "dc46f4a8df50",
@@ -2151,6 +2266,7 @@
    "elig": "unknown",
    "elig_why": "regular job: ask the team about internships",
    "dtags": [
+    "security",
     "reasoning"
    ],
    "tier": "match",
@@ -2159,7 +2275,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "f8622affee76",
@@ -2184,7 +2300,267 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
+  },
+  {
+   "id": "6a32d14938bd",
+   "company": "CertiK",
+   "group": "sec",
+   "title": "Software Engineer (Engineer III to Principal) - Formal Methods",
+   "location": "New York, NY  / Seattle, WA / San Francisco Bay Area, CA / Remote (Remote)",
+   "url": "https://jobs.lever.co/certik/f8fbe497-34d2-49fa-9308-879f0ffd8fa8",
+   "posted": "2022-07-30",
+   "kind": "team",
+   "tags": [
+    "formal"
+   ],
+   "via": "lever",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "security",
+    "pl"
+   ],
+   "tier": "security",
+   "desc_len": 6273,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "8d21df33bbbb",
+   "company": "Certora",
+   "group": "sec",
+   "title": "Senior Formal Verification Researcher (EST to GMT+4)",
+   "location": "",
+   "url": "https://careers.certora.com/jobs/7247534-senior-formal-verification-researcher-est-to-gmt-4",
+   "posted": "2026-02-17",
+   "kind": "team",
+   "tags": [
+    "formal"
+   ],
+   "via": "link_scan",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "security"
+   ],
+   "tier": "security",
+   "desc_len": 5444,
+   "region": "",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "875d245fa161",
+   "company": "FVjobs · Architect Labs",
+   "group": "board",
+   "title": "Member of Technical Staff - Security / System Management",
+   "location": "Palo Alto, CA",
+   "url": "https://jobs.ashbyhq.com/architect/cef7e4a6-593c-4348-9723-ccda5e3e722e",
+   "posted": "2026-11-30",
+   "kind": "team",
+   "tags": [
+    "security"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal",
+    "hardware"
+   ],
+   "tier": "security",
+   "desc_len": 283,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "4ac69d064d42",
+   "company": "FVjobs · CEA-List",
+   "group": "board",
+   "title": "Internship - Experimentally Grounded Fault Modeling for Pre-Silicon Security Verification-Grenoble-H/F",
+   "location": "Grenoble, France",
+   "url": "https://www.emploi.cea.fr/job/job-internship-experimentally-grounded-fault-modeling-for-pre-silicon-security-verification-grenoble-h-f_42332.aspx",
+   "posted": null,
+   "kind": "internship",
+   "tags": [
+    "security",
+    "hardware"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "",
+   "dtags": [
+    "formal"
+   ],
+   "tier": "security",
+   "desc_len": 6156,
+   "region": "europe",
+   "country": "France",
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "b9863b188982",
+   "company": "FVjobs · Thales",
+   "group": "board",
+   "title": "Ingénieur en Cybersécurité – Méthodes Formelles (F/H)",
+   "location": "La Ciotat, France",
+   "url": "https://thales.wd3.myworkdayjobs.com/Careers/job/La-Ciotat/Ingnieur-en-Cyberscurit---Mthodes-Formelles--F-H-_R0347085",
+   "posted": "2026-11-25",
+   "kind": "team",
+   "tags": [
+    "formal",
+    "security"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [],
+   "tier": "security",
+   "desc_len": 258,
+   "region": "europe",
+   "country": "France",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "820f4c05a3c3",
+   "company": "FVjobs · Trail of Bits",
+   "group": "board",
+   "title": "Senior Security Engineer, Research & Engineering (United Kingdom)",
+   "location": "United Kingdom (Remote)",
+   "url": "https://apply.workable.com/trailofbits/j/82AEBAB99A/",
+   "posted": "2026-09-02",
+   "kind": "team",
+   "tags": [
+    "security"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal"
+   ],
+   "tier": "security",
+   "desc_len": 199,
+   "region": "remote",
+   "country": "United Kingdom",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "85088f779bd1",
+   "company": "FVjobs · Veridise",
+   "group": "board",
+   "title": "Formal Methods Researcher for ZK",
+   "location": "Flexible (Remote)",
+   "url": "https://veridise.com/careers/veridise-careers-formal-methods-researcher-for-zk/",
+   "posted": "2026-01-21",
+   "kind": "team",
+   "tags": [
+    "formal"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "security"
+   ],
+   "tier": "security",
+   "desc_len": 130,
+   "region": "remote",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "7f302cca7378",
+   "company": "FVjobs · Zeroth Research",
+   "group": "board",
+   "title": "Research Engineer in Applied Cryptography – Zero-Knowledge Model Checking",
+   "location": "Birmingham, UK / remote UK / remote global",
+   "url": "https://www.zeroth.org/careers/#applied-cryptography",
+   "posted": null,
+   "kind": "team",
+   "tags": [
+    "formal",
+    "security"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [],
+   "tier": "security",
+   "desc_len": 302,
+   "region": "remote",
+   "country": "United Kingdom",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "be4252faa4a5",
+   "company": "FVjobs · pereq",
+   "group": "board",
+   "title": "Join us (open application)",
+   "location": "Paris, France / Remote (EU)",
+   "url": "https://pereq.eu/jobs/",
+   "posted": null,
+   "kind": "team",
+   "tags": [],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal",
+    "security"
+   ],
+   "tier": "security",
+   "desc_len": 224,
+   "region": "remote",
+   "country": "France",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "d0d27216dfcf",
+   "company": "IACR Jobs",
+   "group": "board",
+   "title": "Principal Researcher - Cryptography",
+   "location": "Microsoft Research",
+   "url": "https://www.iacr.org/jobs/item/4341",
+   "posted": "2026-12-17",
+   "kind": "team",
+   "tags": [
+    "security"
+   ],
+   "via": "iacr",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal"
+   ],
+   "tier": "security",
+   "desc_len": 1961,
+   "region": "",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
   },
   {
    "id": "21d29ecc48fa",
@@ -2203,12 +2579,12 @@
     "formal"
    ],
    "tier": "formal",
-   "desc_len": 9028,
+   "desc_len": 9052,
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "bb39633712f0",
@@ -2229,12 +2605,12 @@
     "pl"
    ],
    "tier": "formal",
-   "desc_len": 8498,
+   "desc_len": 8565,
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c10b57db8fb8",
@@ -2260,7 +2636,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1b3338617277",
@@ -2286,7 +2662,7 @@
    "country": "Germany",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "682605041f0e",
@@ -2310,7 +2686,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c28721c058b8",
@@ -2334,7 +2710,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "9772a849e217",
@@ -2358,7 +2734,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "873474ab5cfd",
@@ -2382,7 +2758,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1422af94cfac",
@@ -2406,7 +2782,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "872d197cf461",
@@ -2433,7 +2809,7 @@
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "935253ffcbe8",
@@ -2460,7 +2836,7 @@
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "cdf3b9bf0192",
@@ -2472,6 +2848,7 @@
    "posted": "2026-04-09",
    "kind": "fellowship",
    "tags": [
+    "security",
     "ml"
    ],
    "via": "greenhouse",
@@ -2487,7 +2864,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "7f9118208973",
@@ -2506,6 +2883,7 @@
    "elig": "unknown",
    "elig_why": "",
    "dtags": [
+    "security",
     "genai"
    ],
    "tier": "reasoning",
@@ -2514,12 +2892,12 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "4d6e6eb80d54",
    "company": "Cantina",
-   "group": "fm",
+   "group": "sec",
    "title": "Research Intern",
    "location": "Singapore (Remote)",
    "url": "https://jobs.ashbyhq.com/cantina/4af0a727-71de-4553-aaca-d86bca524c58",
@@ -2540,7 +2918,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "dc394f5a29e4",
@@ -2565,7 +2943,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "80327ed9964a",
@@ -2592,7 +2970,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "eb9e563b63f8",
@@ -2619,7 +2997,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "362b361f82d8",
@@ -2645,7 +3023,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "85366aacb3c6",
@@ -2661,6 +3039,7 @@
    "elig": "phd",
    "elig_why": "rnment. We are looking for exceptional candidates currently studying for a PhD, or postdoctoral researchers who have submitted t",
    "dtags": [
+    "security",
     "genai",
     "reasoning",
     "ml"
@@ -2671,7 +3050,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "8f0fbfea5e9f",
@@ -2697,7 +3076,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "ff056b39acb5",
@@ -2723,59 +3102,7 @@
    "country": "Germany",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
-  },
-  {
-   "id": "b8fde5da050a",
-   "company": "Amazon / AWS",
-   "group": "big",
-   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "location": "Tel Aviv-Yafo, Tel Aviv, ISR",
-   "url": "https://www.amazon.jobs/en/jobs/10567690/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
-   "posted": "2026-10-02",
-   "kind": "internship",
-   "tags": [
-    "ml"
-   ],
-   "via": "amazon",
-   "elig": "phd",
-   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "dtags": [
-    "genai"
-   ],
-   "tier": "genai",
-   "desc_len": 5502,
-   "region": "other",
-   "country": "",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-20",
-   "v": 5
-  },
-  {
-   "id": "75cc38ad3877",
-   "company": "Amazon / AWS",
-   "group": "big",
-   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "location": "Luxembourg, LUX",
-   "url": "https://www.amazon.jobs/en/jobs/10574920/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
-   "posted": "2026-10-09",
-   "kind": "internship",
-   "tags": [
-    "ml"
-   ],
-   "via": "amazon",
-   "elig": "phd",
-   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "dtags": [
-    "genai"
-   ],
-   "tier": "genai",
-   "desc_len": 6051,
-   "region": "europe",
-   "country": "Central/Eastern Europe",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "095f722ef961",
@@ -2801,7 +3128,59 @@
    "country": "Spain",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
+  },
+  {
+   "id": "75cc38ad3877",
+   "company": "Amazon / AWS",
+   "group": "big",
+   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "location": "Luxembourg, LUX",
+   "url": "https://www.amazon.jobs/en/jobs/10574920/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
+   "posted": "2026-10-09",
+   "kind": "internship",
+   "tags": [
+    "ml"
+   ],
+   "via": "amazon",
+   "elig": "phd",
+   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "dtags": [
+    "genai"
+   ],
+   "tier": "genai",
+   "desc_len": 6051,
+   "region": "europe",
+   "country": "Central/Eastern Europe",
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
+   "v": 7
+  },
+  {
+   "id": "b8fde5da050a",
+   "company": "Amazon / AWS",
+   "group": "big",
+   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "location": "Tel Aviv-Yafo, Tel Aviv, ISR",
+   "url": "https://www.amazon.jobs/en/jobs/10567690/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
+   "posted": "2026-10-02",
+   "kind": "internship",
+   "tags": [
+    "ml"
+   ],
+   "via": "amazon",
+   "elig": "phd",
+   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "dtags": [
+    "genai"
+   ],
+   "tier": "genai",
+   "desc_len": 5502,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-20",
+   "v": 7
   },
   {
    "id": "be1bb3c5744d",
@@ -2826,7 +3205,34 @@
    "country": "Switzerland",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
+  },
+  {
+   "id": "eb5a224775ed",
+   "company": "CertiK",
+   "group": "sec",
+   "title": "Blockchain Security Expert Intern - AI Track",
+   "location": "New York, New York / Remote (Remote)",
+   "url": "https://jobs.lever.co/certik/1f446b66-1fae-4c31-9352-cde86e254754",
+   "posted": "2025-03-13",
+   "kind": "internship",
+   "tags": [
+    "security",
+    "ml"
+   ],
+   "via": "lever",
+   "elig": "phd",
+   "elig_why": "vely propose improvements. Requirements Currently pursuing or recently completed a PhD in Artificial Intelligence, Computer Science, or",
+   "dtags": [
+    "genai"
+   ],
+   "tier": "genai",
+   "desc_len": 5143,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "v": 7
   },
   {
    "id": "bc0b79c2927c",
@@ -2852,7 +3258,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "13b558cf751f",
@@ -2877,7 +3283,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "aa3676b4d21a",
@@ -2902,7 +3308,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c52653b6a883",
@@ -2926,7 +3332,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "12b0f8af36c0",
@@ -2951,7 +3357,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "5637ee3134bb",
@@ -2976,7 +3382,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "e67bf93796ac",
@@ -3001,7 +3407,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "e2f5144f579d",
@@ -3026,7 +3432,7 @@
    "country": "Switzerland",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "c19e210df753",
@@ -3051,7 +3457,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "4d5c98d897ba",
@@ -3076,7 +3482,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "81b388e2b03c",
@@ -3101,7 +3507,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "8c7761035368",
@@ -3126,7 +3532,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "059da8b562bf",
@@ -3151,7 +3557,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "51c44f5ed61e",
@@ -3176,7 +3582,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "394d2e2f450f",
@@ -3201,7 +3607,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "fcd2daf1530b",
@@ -3225,7 +3631,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "972de8096559",
@@ -3250,7 +3656,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "673fa42e446f",
@@ -3275,7 +3681,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "628efce98f15",
@@ -3292,14 +3698,16 @@
    "via": "link_scan",
    "elig": "unknown",
    "elig_why": "",
-   "dtags": [],
+   "dtags": [
+    "security"
+   ],
    "tier": "genai",
    "desc_len": 5985,
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "fb7efca834b0",
@@ -3324,7 +3732,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "27fcbbfabb70",
@@ -3350,7 +3758,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "58bad3d57c6a",
@@ -3374,7 +3782,7 @@
    "country": "Germany",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "4b75f38f3425",
@@ -3401,7 +3809,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "d76627a582bc",
@@ -3427,7 +3835,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "0e23c81fb73f",
@@ -3453,7 +3861,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "724e9acb71fb",
@@ -3479,7 +3887,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "fc78417b6bd2",
@@ -3505,7 +3913,7 @@
    "country": "France",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "096f553a4828",
@@ -3531,7 +3939,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "853777ee6a67",
@@ -3556,7 +3964,7 @@
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "dc1e583a1949",
@@ -3582,7 +3990,7 @@
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "a8c75b3bdc54",
@@ -3608,7 +4016,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "1f80ddc24d62",
@@ -3632,7 +4040,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "b4224a0899fb",
@@ -3657,7 +4065,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "ed4ee89b4e8c",
@@ -3682,33 +4090,7 @@
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
-  },
-  {
-   "id": "4ac69d064d42",
-   "company": "FVjobs · CEA-List",
-   "group": "board",
-   "title": "Internship - Experimentally Grounded Fault Modeling for Pre-Silicon Security Verification-Grenoble-H/F",
-   "location": "Grenoble, France",
-   "url": "https://www.emploi.cea.fr/job/job-internship-experimentally-grounded-fault-modeling-for-pre-silicon-security-verification-grenoble-h-f_42332.aspx",
-   "posted": null,
-   "kind": "internship",
-   "tags": [
-    "hardware"
-   ],
-   "via": "fvjobs",
-   "elig": "unknown",
-   "elig_why": "",
-   "dtags": [
-    "formal"
-   ],
-   "tier": "hardware",
-   "desc_len": 6215,
-   "region": "europe",
-   "country": "France",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "3029bcd28eca",
@@ -3734,7 +4116,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   },
   {
    "id": "ebbbce2a8f42",
@@ -3760,7 +4142,7 @@
    "country": "",
    "first_seen": "2026-12-19",
    "last_seen": "2026-12-20",
-   "v": 5
+   "v": 7
   }
  ]
 }

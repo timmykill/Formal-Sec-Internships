@@ -34,13 +34,19 @@
   .tag { display:inline-block; font-size:11px; padding:1px 6px; border:1px solid #888; border-radius:3px; margin:0 3px 2px 0; }
   .tag.d { border-style:dashed; opacity:.8; }
   .tag.formal { border-color:#36c; color:#36c; } .tag.genai { border-color:#c60; color:#c60; }
+  .tag.security { border-color:#b33; color:#b33; }
   .tag.reasoning { border-color:#939; color:#939; } .tag.pl { border-color:#2a7; color:#2a7; }
   .fit { font-size:12px; white-space:nowrap; cursor:help; } .fit.match { color:var(--ok); font-weight:700; }
+  .fit.sec2, .fit.security { color:var(--no); } .fit.sec2 { display:block; }
   .el { font-size:11px; font-weight:600; white-space:nowrap; cursor:help; }
   .el.phd { color:var(--ok); } .el.no { color:var(--no); } .el.unknown, .el.students { color:var(--unk); }
   .kind { font-size:12px; color:var(--muted); white-space:nowrap; }
   .new { color:var(--new); font-weight:600; font-size:11px; margin-left:4px; }
   .muted { color:var(--muted); }
+  button { font:inherit; padding:4px 9px; border:1px solid #888; border-radius:3px; background:var(--input); color:var(--fg); cursor:pointer; }
+  .hidebtn { font-size:12px; padding:1px 7px; color:var(--muted); white-space:nowrap; }
+  .hidebtn:hover, .hidebtn:focus-visible { color:var(--fg); }
+  tr.ishidden td:not(:last-child) { opacity:.45; }
   details { padding:14px 20px; border-top:1px solid var(--line); }
   summary { cursor:pointer; font-weight:600; }
   details h3 { font-size:13px; margin:12px 0 4px; }
@@ -65,6 +71,7 @@
       <option value="">All groups</option>
       <option value="prover">AI for proofs / verified code</option>
       <option value="ailab">AI labs</option>
+      <option value="sec">Security / cryptography</option>
       <option value="fm">Formal methods / program analysis</option>
       <option value="big">Big tech</option>
       <option value="research">Research institutes</option>
@@ -96,11 +103,13 @@
     </select>
     <label title="published in the last 7 days (postings whose publication date is unknown are left out)"><input type="checkbox" id="newonly"> posted ≤ 7 days</label>
     <span class="count" id="count"></span>
+    <button type="button" id="togglehidden" title="postings you hid with the button at the end of their row (remembered in this browser only)"></button>
   </div>
   <div class="row">
     <span class="lbl">Fit</span>
     <label title="formal methods AND generative models / machine learning"><input type="checkbox" class="tierf" value="match" checked> ★ formal + AI</label>
-    <label title="formal methods, no AI mentioned"><input type="checkbox" class="tierf" value="formal" checked> formal methods</label>
+    <label title="formal methods applied to security or cryptography (also lists the formal + AI postings that are about security)"><input type="checkbox" class="tierf" value="security" checked> formal + security / crypto</label>
+    <label title="formal methods, no AI or security mentioned"><input type="checkbox" class="tierf" value="formal" checked> formal methods</label>
     <label title="LLMs for code or maths, reinforcement learning, reward models…"><input type="checkbox" class="tierf" value="reasoning" checked> LLM reasoning / code / RL</label>
     <label title="anything else on generative models"><input type="checkbox" class="tierf" value="genai"> other generative AI</label>
     <label title="chip design verification"><input type="checkbox" class="tierf" value="hardware"> hardware verification</label>
@@ -109,7 +118,7 @@
     <span class="lbl">Position</span>
     <label><input type="checkbox" class="kindf" value="internship" checked> internship / stage</label>
     <label><input type="checkbox" class="kindf" value="fellowship" checked> fellowship / residency</label>
-    <label title="regular jobs in teams doing formal methods + AI: worth an email even if no internship is listed"><input type="checkbox" class="kindf" value="team"> jobs (teams to contact)</label>
+    <label title="regular jobs in teams doing formal methods + AI or security: worth an email even if no internship is listed"><input type="checkbox" class="kindf" value="team"> jobs (teams to contact)</label>
   </div>
 </div>
 
@@ -125,6 +134,7 @@
       <th data-k="location" class="hide-sm">Location<span class="dir"></span></th>
       <th data-k="tags" class="hide-sm">Topics<span class="dir"></span></th>
       <th data-k="age">Posted<span class="dir"></span></th>
+      <td></td>
     </tr>
   </thead>
   <tbody id="rows"></tbody>
@@ -136,7 +146,7 @@
   <p class="muted" style="margin:8px 0">Open calls, yearly programmes and sites that answer bots with a captcha.</p>
   <h3>Teams on formal methods + AI without a job feed</h3>
   <ul>
-    <li><a href="https://www.math.inc/careers" target="_blank" rel="noopener">Math, Inc.</a> · <a href="https://theorem.dev/careers/" target="_blank" rel="noopener">Theorem</a> · <a href="https://www.galois.com/careers" target="_blank" rel="noopener">Galois</a> (<a href="https://www.galois.com/roles/intern" target="_blank" rel="noopener">interns</a>) · <a href="https://www.symbolica.ai/careers" target="_blank" rel="noopener">Symbolica</a> · <a href="https://lean-lang.org/fro/" target="_blank" rel="noopener">Lean FRO</a> · <a href="https://pereq.eu/jobs/" target="_blank" rel="noopener">Pereq (formerly Cryspen)</a> · <a href="https://runtimeverification.com/careers" target="_blank" rel="noopener">Runtime Verification</a> · <a href="https://www.trust-in-soft.com/careers" target="_blank" rel="noopener">TrustInSoft</a></li>
+    <li><a href="https://www.math.inc/careers" target="_blank" rel="noopener">Math, Inc.</a> · <a href="https://theorem.dev/careers/" target="_blank" rel="noopener">Theorem</a> · <a href="https://www.galois.com/roles/intern" target="_blank" rel="noopener">Galois interns</a> · <a href="https://www.symbolica.ai/careers" target="_blank" rel="noopener">Symbolica</a> · <a href="https://lean-lang.org/fro/" target="_blank" rel="noopener">Lean FRO</a> · <a href="https://pereq.eu/jobs/" target="_blank" rel="noopener">Pereq (formerly Cryspen)</a> · <a href="https://runtimeverification.com/careers" target="_blank" rel="noopener">Runtime Verification</a> · <a href="https://www.trust-in-soft.com/careers" target="_blank" rel="noopener">TrustInSoft</a></li>
   </ul>
   <h3>Research institutes and programmes</h3>
   <ul>
@@ -148,7 +158,7 @@
   </ul>
   <h3>Where these jobs get announced first</h3>
   <ul>
-    <li><a href="https://jobs.typetheoryforall.com/" target="_blank" rel="noopener">FVjobs</a> · <a href="https://leanprover.zulipchat.com/#narrow/channel/284757-job-postings" target="_blank" rel="noopener">Lean Zulip #job postings</a> · <a href="https://rocq-prover.zulipchat.com/#narrow/channel/432274-Jobs" target="_blank" rel="noopener">Rocq Zulip #Jobs</a> · <a href="https://discourse.rocq-prover.org/tag/jobs" target="_blank" rel="noopener">Rocq Discourse</a></li>
+    <li><a href="https://jobs.typetheoryforall.com/" target="_blank" rel="noopener">FVjobs</a> · <a href="https://leanprover.zulipchat.com/#narrow/channel/284757-job-postings" target="_blank" rel="noopener">Lean Zulip #job postings</a> · <a href="https://www.iacr.org/jobs/" target="_blank" rel="noopener">IACR jobs</a> (cryptography) · <a href="https://rocq-prover.zulipchat.com/#narrow/channel/432274-Jobs" target="_blank" rel="noopener">Rocq Zulip #Jobs</a> · <a href="https://discourse.rocq-prover.org/tag/jobs" target="_blank" rel="noopener">Rocq Discourse</a></li>
   </ul>
 </details>
 
@@ -160,6 +170,7 @@
 <footer>
   Updated every morning by GitHub Actions. Titles are matched by keywords, so some off-topic postings appear on purpose.
   <b>★</b> = formal methods and generative models / ML in the same posting.
+  Postings you hide are remembered in this browser only.
   “PhD student?” is read from the posting: <b class="el phd">yes</b> = mentions PhD students, <b class="el students">enrolled</b> = asks for enrolment without saying at which level,
   <b class="el no">no</b> = bachelor / master only, <b class="el unknown">unclear</b> = nothing found. Hover the label to see the phrase it was based on, and always check the posting.
   Part of the data comes from <a href="https://github.com/typetheoryforall/FVjobs">FVjobs</a> (CC0).
@@ -173,7 +184,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const KIND = {internship:'internship', fellowship:'fellowship', team:'job'};
   const ELIG = {phd:'yes', students:'enrolled', no:'no', unknown:'unclear'};
-  const TIER = {match:['★ formal + AI','formal methods and generative models / ML'], formal:['formal','formal methods'],
+  const TIER = {match:['★ formal + AI','formal methods and generative models / ML'], security:['formal + security','formal methods applied to security / cryptography'], formal:['formal','formal methods'],
                 reasoning:['reasoning','LLMs for code / maths, RL, reward models'], genai:['gen. AI','generative models'],
                 hardware:['hardware','chip design verification']};
   const RANK = Object.keys(TIER);
@@ -185,6 +196,17 @@
   const inputs = [...document.querySelectorAll('.controls input, .controls select')].filter(x => x.id !== 'q');
   inputs.forEach((x, i) => { const v = store.get(x.id || x.className + x.value); if (v !== null) { if (x.type === 'checkbox') x.checked = v; else x.value = v; } });
   const save = () => inputs.forEach(x => store.set(x.id || x.className + x.value, x.type === 'checkbox' ? x.checked : x.value));
+
+  // postings hidden by the user: {id: day it was hidden}, kept in this browser
+  let hidden = store.get('hidden') || {}, showHidden = !!store.get('showHidden');
+  const isHidden = j => Object.hasOwn(hidden, j.id);
+  function toggleHidden(id) {
+    hidden = store.get('hidden') || hidden;   // another tab may have changed it
+    if (Object.hasOwn(hidden, id)) delete hidden[id]; else hidden[id] = isoDaysAgo(0);
+    store.set('hidden', hidden);
+  }
+  // a formal + AI posting about security belongs to both categories
+  const alsoSecurity = j => j.tier === 'match' && [...(j.tags || []), ...(j.dtags || [])].includes('security');
 
   const DAY = 864e5;
   const isoDaysAgo = n => new Date(Date.now() - n * DAY).toISOString().slice(0, 10);
@@ -229,19 +251,21 @@
 
     let rows = jobs.filter(j => {
       return (!g || j.group === g) && (!c || j.company.split(' · ')[0] === c) &&
-        tiers.includes(j.tier) && kinds.includes(j.kind) && regionOk(j, r) &&
+        (tiers.includes(j.tier) || (alsoSecurity(j) && tiers.includes('security'))) && kinds.includes(j.kind) && regionOk(j, r) &&
         (!e || (e === 'ok' ? j.elig === 'phd' : j.elig !== 'no')) &&
         (!newonly || isNew(j)) &&
         (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q));
     });
+    const nHidden = rows.filter(isHidden).length;
+    if (!showHidden) rows = rows.filter(j => !isHidden(j));
     rows.sort((a, b) => {
       let x = a[sortKey], y = b[sortKey];
       if (Array.isArray(x)) { x = x.join(','); y = y.join(','); }
       x = (x ?? '').toString().toLowerCase(); y = (y ?? '').toString().toLowerCase();
       return (x < y ? -1 : x > y ? 1 : 0) * sortDir || (a.age < b.age ? 1 : a.age > b.age ? -1 : 0) || a.company.localeCompare(b.company);
     });
-    $('#rows').innerHTML = rows.map(j => `<tr>
-      <td><span class="fit ${esc(j.tier)}" title="${esc((TIER[j.tier] || [])[1])}">${esc((TIER[j.tier] || [j.tier])[0])}</span></td>
+    $('#rows').innerHTML = rows.map(j => `<tr${isHidden(j) ? ' class="ishidden"' : ''}>
+      <td><span class="fit ${esc(j.tier)}" title="${esc((TIER[j.tier] || [])[1])}">${esc((TIER[j.tier] || [j.tier])[0])}</span>${alsoSecurity(j) ? `<span class="fit sec2" title="${esc(TIER.security[1])}">+ security</span>` : ''}</td>
       <td>${esc(j.company)}</td>
       <td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${isNew(j) ? '<span class="new">NEW</span>' : ''}</td>
       <td class="hide-sm"><span class="kind">${esc(KIND[j.kind] || j.kind)}</span></td>
@@ -249,8 +273,10 @@
       <td class="hide-sm">${esc(j.location) || '<span class="muted">—</span>'}</td>
       <td class="hide-sm">${(j.tags || []).map(t => `<span class="tag ${t}">${t}</span>`).join('')}${(j.dtags || []).map(t => `<span class="tag d ${t}" title="from the description">${t}</span>`).join('')}</td>
       <td style="white-space:nowrap">${j.posted ? esc(j.posted) : `<span class="muted" title="${j.first_seen > started ? 'no publication date on the site: first seen by the tracker' : 'no publication date on the site; already listed when tracking started'}">seen ${esc(j.first_seen)}</span>`}</td>
+      <td><button type="button" class="hidebtn" data-id="${esc(j.id)}" aria-label="${isHidden(j) ? 'Unhide' : 'Hide'}: ${esc(j.title)}">${isHidden(j) ? 'unhide' : 'hide'}</button></td>
     </tr>`).join('');
     $('#count').textContent = `${rows.length} shown`;
+    $('#togglehidden').textContent = `${showHidden ? 'Hide' : 'Show'} hidden (${nHidden})`;
     document.querySelectorAll('th').forEach(th => th.querySelector('.dir').textContent = th.dataset.k === sortKey ? (sortDir > 0 ? '▲' : '▼') : '');
   }
 
@@ -259,6 +285,17 @@
     if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'age' ? -1 : 1; }
     render();
   }));
+  $('#togglehidden').addEventListener('click', () => { showHidden = !showHidden; store.set('showHidden', showHidden); render(); });
+  $('#rows').addEventListener('click', ev => {
+    const b = ev.target.closest('.hidebtn');
+    if (!b) return;
+    const i = [...document.querySelectorAll('.hidebtn')].indexOf(b);
+    toggleHidden(b.dataset.id);
+    render();
+    const btns = document.querySelectorAll('.hidebtn');   // keep the keyboard focus at the same place
+    btns[Math.min(i, btns.length - 1)]?.focus({preventScroll: true});
+  });
+  window.addEventListener('storage', ev => { if (ev.key === 'fm:hidden') { hidden = store.get('hidden') || {}; render(); } });
   document.querySelectorAll('.controls input, .controls select').forEach(x => x.addEventListener(x.type === 'text' ? 'input' : 'change', render));
   render();
 

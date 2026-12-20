@@ -862,6 +862,24 @@ def fvjobs(cfg):
     return [x for x in out if not x["skip"]], "CC0 data"
 
 
+def iacr(cfg):
+    """IACR job board (cryptography): one page with every open position and its full text."""
+    soup = BeautifulSoup(_get(cfg["url"]).content, "lxml")
+    out = []
+    for pos in soup.find_all(id=re.compile(r"^position-\d+$")):
+        n = pos["id"].split("-")[1]
+        place, desc = soup.find(id=f"place-{n}"), soup.find(id=f"description-{n}")
+        box = desc.parent if desc else None
+        m = re.search(r"posted on (\d{4}-\d\d-\d\d)", box.get_text(" ") if box else "")
+        item = _post_item(pos.get_text(" ", strip=True), urljoin(cfg["url"], f"/jobs/item/{n}"),
+                          place.get_text(" ", strip=True) if place else "", m and m.group(1),
+                          desc=desc.get_text(" ", strip=True) if desc else "")
+        out.append(item)
+    if not out:
+        raise SourceError("no positions found: page layout changed?")
+    return out, ""
+
+
 def _too_old(date, cfg):
     return bool(date) and date < _days_ago(cfg.get("max_age_days", 365))
 
@@ -994,4 +1012,5 @@ FETCHERS = {
     "vie": vie,
     "fvjobs": fvjobs,
     "discourse": discourse,
+    "iacr": iacr,
 }

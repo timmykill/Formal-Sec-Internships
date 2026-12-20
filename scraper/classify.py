@@ -2,11 +2,12 @@
 
 The goal is to find internships in teams that combine FORMAL METHODS with GENERATIVE MODELS
 (proof-producing LLMs, verified code generation, formal feedback in RL training...), for somebody
-who is currently doing a PhD. Four questions are answered for every posting:
+who is currently doing a PhD. Formal methods applied to SECURITY / CRYPTOGRAPHY are tracked as a second goal.
+Four questions are answered for every posting:
 
 1. kind        - internship | fellowship | team (a regular job: shows that the team exists) | None (dropped)
-2. topics      - formal / genai / reasoning / pl / ml / hardware
-3. tier        - how close it is to the goal: match | formal | reasoning | genai | hardware | None (dropped)
+2. topics      - formal / security / genai / reasoning / pl / ml / hardware
+3. tier        - how close it is to the goal: match | security | formal | reasoning | genai | hardware | None (dropped)
 4. eligibility - can a PhD student apply?  "phd" | "students" | "no" | "unknown"
 
 Topics come from the title (tags) or the description only (dtags). Rules are keyword hints: the
@@ -14,7 +15,7 @@ phrase behind an eligibility label is stored next to it, so it can be checked by
 """
 import re
 
-CLASSIFIER_VERSION = 5   # bump to force re-classification of cached postings
+CLASSIFIER_VERSION = 7   # bump to force re-classification of cached postings
 
 
 def _rx(patterns):
@@ -42,6 +43,7 @@ NOT_FELLOWSHIP = _rx([
 EXCLUDE = _rx([
     r"post-?doc", r"\bprofessor", r"\blecturer\b", r"\btenure", r"\bfaculty\b", r"\bhigh school\b", r"\bschüler",
     r"\bph\.?\s?d\.? (position|studentship|scholarship|thesis|offer|project|programme|program)", r"\bdoctorant", r"\bcifre\b",
+    r"^(fully[- ]funded )?ph\.?\s?d\.? (students?|researchers?)\b(?!.*\bintern)",
     r"\bmba\b", r"\bapprenti", r"\balternan(ce|t)\b", r"\bwerkstudent", r"\bworking student",
     r"\b(sales|marketing|recruiter|recruiting (lead|manager|coordinator|operations|and)|talent (partner|lead|sourcer|success)|legal|finance|financial|accounting|payable|purchase|payroll|hr|"
     r"human resources|communications?|content|design intern|product design\w*|event|account executive|"
@@ -53,7 +55,7 @@ TEAM_EXCLUDE = _rx([r"\bmanager\b", r"\bdirector\b", r"\bhead of\b", r"\bvp\b", 
 def kind_of(title: str, hint: str | None = None) -> str | None:
     """Kind of position, or None when the posting can be dropped from its title alone.
 
-    "team" postings are kept only if they turn out to be a "match" (see keep())."""
+    "team" postings are kept only if they turn out to be a "match" or "security" (see keep())."""
     t = title or ""
     if EXCLUDE.search(t):
         return None
@@ -68,7 +70,12 @@ def kind_of(title: str, hint: str | None = None) -> str | None:
 # 2. Topics
 # ---------------------------------------------------------------------------
 
-_FORMAL = [
+# Tools and fields that are formal methods AND security at the same time.
+_FORMAL_SECURITY = [
+    r"(?-i:\b(ProVerif|Tamarin|CryptoVerif|EasyCrypt|SSProve|Squirrel prover|Jasmin|Binsec|BINSEC|hax)\b)", r"(?-i:\bHACL\*?)",
+    r"computer-aided crypto\w+", r"high-assurance crypto\w+", r"verified crypto\w+", r"(security )?protocol verification",
+]
+_FORMAL = _FORMAL_SECURITY + [
     r"formal(ly)? (methods?|verif\w+|proofs?|reasoning|semantics|specifications?|guarantees?|math\w*|logic|languages? and)",
     r"formally (prov\w+|specif\w+)", r"\bformali[sz](ation|ing) (of )?(math\w*|proofs?)", r"\bauto-?formali[sz]ation",
     r"theorem[- ]prov\w+", r"proof (assistants?|engineer\w*|search|synthesis|automation|checkers?)",
@@ -80,6 +87,18 @@ _FORMAL = [
     r"m[ée]thodes formelles", r"v[ée]rification formelle", r"preuve(s)? (formelles?|de programmes?)", r"assistants? de preuve",
     r"metodi formali", r"verifica formale",
 ]
+_SECURITY = _FORMAL_SECURITY + [
+    r"cryptograph\w*", r"\bcryptolog\w+", r"cryptanaly\w+", r"post-?quantum", r"zero-?knowledge", r"\bzk-?(vms?|snarks?|circuits?|proofs?)\b",
+    r"multi-?party computation", r"homomorphic encryption", r"(security|cryptographic) (protocols?|propert\w+|proofs?)",
+    r"cyber-?s[ée]curit\w+", r"(software|system|hardware|embedded|application|web3|blockchain|binary|memory|protocol) security",
+    r"security (research\w*|engineer\w*|audit\w*|analysis|vulnerabilit\w+)", r"vulnerabilit(y|ies)\b", r"\bexploits?\b", r"malware",
+    r"side[- ]channels?", r"constant[- ]time", r"\bspectre\b", r"fault injection", r"information[- ]flow", r"non-?interference", r"memory safety",
+    r"smart contracts?", r"reverse engineering", r"trusted execution", r"secure (compil\w+|enclaves?|boot|hardware|messaging)",
+    r"cryptographie", r"s[ée]curit[ée] (informatique|logicielle|num[ée]rique|des (syst[èe]mes d.information|logiciels))", r"canaux (auxiliaires|cach[ée]s)", r"vuln[ée]rabilit[ée]s?", r"crittografia", r"sicurezza informatica",
+]
+# Enough in a title, too common in a description ("security clearance", "social security").
+# Not the French "sécurité" or the Italian "sicurezza" alone: in railways and avionics they mean safety.
+_SECURITY_TITLE = _rx([r"\bsecurity\b", r"\bcrypto\b"])
 _GENAI = [
     r"\bllms?\b", r"language models?", r"mod[èe]les? de langage", r"generative (ai|models?)", r"\bgenai\b", r"\bgen ai\b",
     r"foundation models?", r"\bfrontier (ai|models?)", r"agentic", r"\bai (coding )?agents?\b", r"\bpost-?training\b", r"\bpre-?training\b",
@@ -105,16 +124,17 @@ _HARDWARE = [
     r"\brtl\b", r"system ?verilog", r"\bverilog\b", r"\bvhdl\b", r"\buvm\b", r"jasper ?gold", r"\bvc formal\b", r"\basics?\b",
     r"\bsocs?\b", r"\bfpga\b", r"silicon", r"design verification", r"tape-?out", r"\beda\b", r"hardware (ip|design|verification)",
 ]
-_PATTERNS = {"formal": _FORMAL, "genai": _GENAI, "reasoning": _REASONING, "pl": _PL, "ml": _ML, "hardware": _HARDWARE}
+_PATTERNS = {"formal": _FORMAL, "security": _SECURITY, "genai": _GENAI, "reasoning": _REASONING, "pl": _PL, "ml": _ML, "hardware": _HARDWARE}
 TOPICS = list(_PATTERNS)
 _TOPIC_RX = {k: _rx(v) for k, v in _PATTERNS.items()}
 # Different terms needed in a description: a single one is usually boilerplate ("automated reasoning" in
 # the list of skills of every Amazon internship, "LLM" in every company blurb).
-_DESC_MIN = {"formal": 2, "genai": 2, "reasoning": 1, "pl": 2, "ml": 2, "hardware": 2}
+_DESC_MIN = {"formal": 2, "security": 2, "genai": 2, "reasoning": 1, "pl": 2, "ml": 2, "hardware": 2}
 
 
 def topics_of(title: str) -> list[str]:
-    return [t for t in TOPICS if _TOPIC_RX[t].search(title or "")]
+    return [t for t in TOPICS if _TOPIC_RX[t].search(title or "")
+            or (t == "security" and _SECURITY_TITLE.search(title or ""))]
 
 
 def desc_topics(desc: str, already: list[str], curated: bool = False) -> list[str]:
@@ -125,19 +145,20 @@ def desc_topics(desc: str, already: list[str], curated: bool = False) -> list[st
 
 
 # ---------------------------------------------------------------------------
-# 3. Tier: how close is it to "formal methods + generative models"?
+# 3. Tier: how close is it to "formal methods + generative models" (or to "formal methods + security")?
 # ---------------------------------------------------------------------------
 
-TIERS = ["match", "formal", "reasoning", "genai", "hardware"]   # best first
+TIERS = ["match", "security", "formal", "reasoning", "genai", "hardware"]   # best first
 
 
 def tier_of(tags: list[str], dtags: list[str] | None = None) -> str | None:
     t = set(tags) | set(dtags or [])
     ai = t & {"genai", "reasoning", "ml"}
     if "formal" in t:
-        if "hardware" in t and "genai" not in t:
+        if "hardware" in t and "genai" not in t and "security" not in tags:
             return "hardware"
-        return "match" if ai else "formal"
+        # with AI and security it is a match; the page lists it under both
+        return "match" if ai else "security" if "security" in t else "formal"
     if "hardware" in t:
         return None
     if "reasoning" in t and t & {"genai", "ml"}:
@@ -151,12 +172,12 @@ _RESEARCHY = _rx([r"research", r"scientist", r"technical staff", r"open applicat
 
 
 def keep(kind: str, tier: str | None, title: str = "") -> bool:
-    """Regular jobs are only useful to discover teams doing exactly this: keep the full matches whose
+    """Regular jobs are only useful to discover teams doing exactly this: keep the matches (AI or security) whose
     title is about formal methods or research, not every job of a company that mentions them."""
     if kind != "team":
         return tier is not None
     tags = topics_of(title)
-    return tier == "match" and "hardware" not in tags and ("formal" in tags or bool(_RESEARCHY.search(title)))
+    return tier in ("match", "security") and "hardware" not in tags and ("formal" in tags or bool(_RESEARCHY.search(title)))
 
 
 # ---------------------------------------------------------------------------

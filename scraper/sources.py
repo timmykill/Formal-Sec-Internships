@@ -1,6 +1,6 @@
 """Sources: teams working on formal methods and / or generative models that take interns.
 
-group:   prover | ailab | fm | big | research | board
+group:   prover | ailab | sec | fm | big | research | board
 type:    one of scraper.fetchers.FETCHERS
 Optional per-source keys:
   default_location / default_region   used when the posting has no location
@@ -63,18 +63,25 @@ SOURCES = [
     _s("Elicit", "ailab", "ashby", "elicit", assume=["genai"]),
     _s("Imbue", "ailab", "greenhouse", "imbue", assume=["genai"]),
 
+    # ------------------------------------------------- Security / cryptography with formal methods
+    _s("Galois", "sec", "workable", "galois"),
+    _s("Trail of Bits", "sec", "workable", "trailofbits"),
+    _s("Cantina", "sec", "ashby", "cantina"),
+    _s("CertiK", "sec", "lever", "certik"),
+    _s("PQShield", "sec", "greenhouse", "pqshield"),
+    _s("SandboxAQ", "sec", "ashby", "sandboxaq"),
+    _s("Ledger", "sec", "ashby", "ledger"),
+    {"company": "Certora", "group": "sec", "type": "link_scan", "url": "https://careers.certora.com/jobs",
+     "href": r"/jobs/\d+-"},
+    {"company": "Veridise", "group": "sec", "type": "link_scan", "url": "https://veridise.com/careers/",
+     "href": r"/careers/[a-z0-9-]+/?$"},
+
     # ------------------------------------------------- Formal methods / program analysis companies
-    _s("Trail of Bits", "fm", "workable", "trailofbits"),
     _s("Jane Street", "fm", "greenhouse", "janestreet"),
     _s("Semgrep", "fm", "ashby", "semgrep"),
     _s("Antithesis", "fm", "ashby", "antithesis"),
-    _s("Cantina", "fm", "ashby", "cantina"),
     _s("SonarSource", "fm", "lever", "sonarsource"),
     _s("JetBrains", "fm", "greenhouse", "jetbrains"),
-    {"company": "Certora", "group": "fm", "type": "link_scan", "url": "https://careers.certora.com/jobs",
-     "href": r"/jobs/\d+-"},
-    {"company": "Veridise", "group": "fm", "type": "link_scan", "url": "https://veridise.com/careers/",
-     "href": r"/careers/[a-z0-9-]+/?$"},
 
     # ------------------------------------------------- Big tech
     {"company": "Amazon / AWS", "group": "big", "type": "amazon",
@@ -93,7 +100,7 @@ SOURCES = [
      "default_location": "France", "url": "https://jobs.inria.fr/public/classic/en/offres", "href": r"/offres/\d{4}-\d+"},
     {"company": "CEA", "group": "research", "type": "link_scan", "default_region": "europe", "default_location": "France",
      "url": "https://www.emploi.cea.fr/offre-de-emploi/liste-offres.aspx?keywords={q}&mode=list",
-     "href": r"/offre-de-emploi/emploi-.*_\d+\.aspx", "queries": ["formelle", "formal", "LLM", "Frama-C", "stage preuve"]},
+     "href": r"/offre-de-emploi/emploi-.*_\d+\.aspx", "queries": ["formelle", "formal", "LLM", "Frama-C", "stage preuve", "cryptographie", "vulnérabilités"]},
     {"company": "IMDEA Software", "group": "research", "type": "link_scan", "default_location": "Madrid, Spain",
      "url": "https://software.imdea.org/careers/", "href": r"^https://software\.imdea\.org/careers/\d{4}-"},
     {"company": "CISPA", "group": "research", "type": "link_scan", "default_location": "Saarbrücken, Germany",
@@ -102,6 +109,8 @@ SOURCES = [
     # ------------------------------------------------- Community boards
     # Curated formal-verification job board, data released under CC0: https://github.com/typetheoryforall/FVjobs
     {"company": "FVjobs", "group": "board", "type": "fvjobs", "url": "https://jobs.typetheoryforall.com/jobs.json"},
+    {"company": "IACR Jobs", "group": "board", "type": "iacr", "url": "https://www.iacr.org/jobs/",
+     "assume": ["security"]},
     {"company": "Rocq Discourse", "group": "board", "type": "discourse", "host": "discourse.rocq-prover.org",
      "tag": "jobs", "max_age_days": 270},
 ]
