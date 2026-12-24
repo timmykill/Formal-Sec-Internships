@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:23:49+00:00",
+ "generated_at": "2026-12-24T13:31:12+00:00",
  "sources": [
   {
    "company": "&Truth",
@@ -10,7 +10,7 @@
    "kept": 0,
    "note": "slug=andtruth",
    "error": "",
-   "seconds": 0.5
+   "seconds": 0.2
   },
   {
    "company": "Amazon / AWS",
@@ -21,29 +21,29 @@
    "kept": 13,
    "note": "",
    "error": "",
-   "seconds": 1.6
+   "seconds": 1.5
   },
   {
    "company": "Anthropic",
    "group": "ailab",
    "type": "greenhouse",
    "ok": true,
-   "raw": 737,
+   "raw": 736,
    "kept": 2,
    "note": "slug=anthropic",
    "error": "",
-   "seconds": 8.2
+   "seconds": 2.7
   },
   {
    "company": "Antithesis",
    "group": "fm",
    "type": "ashby",
    "ok": true,
-   "raw": 15,
+   "raw": 16,
    "kept": 0,
    "note": "slug=antithesis",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Apollo Research",
@@ -54,7 +54,7 @@
    "kept": 0,
    "note": "slug=apolloresearch",
    "error": "",
-   "seconds": 0.4
+   "seconds": 11.0
   },
   {
    "company": "Atalanta",
@@ -65,7 +65,7 @@
    "kept": 3,
    "note": "slug=atalanta",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.0
   },
   {
    "company": "Axiom Math",
@@ -76,7 +76,7 @@
    "kept": 2,
    "note": "slug=axiommath",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Axiomatic AI",
@@ -98,7 +98,7 @@
    "kept": 1,
    "note": "pages_ok=7/7",
    "error": "",
-   "seconds": 4.4
+   "seconds": 3.5
   },
   {
    "company": "CISPA",
@@ -109,7 +109,7 @@
    "kept": 0,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 1.5
+   "seconds": 1.1
   },
   {
    "company": "Cantina",
@@ -120,18 +120,18 @@
    "kept": 1,
    "note": "slug=cantina",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "CertiK",
    "group": "sec",
    "type": "lever",
    "ok": true,
-   "raw": 28,
+   "raw": 27,
    "kept": 1,
    "note": "slug=certik",
    "error": "",
-   "seconds": 1.2
+   "seconds": 0.2
   },
   {
    "company": "Certora",
@@ -142,18 +142,18 @@
    "kept": 0,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 1.3
+   "seconds": 1.1
   },
   {
    "company": "Code Metal",
    "group": "prover",
    "type": "ashby",
    "ok": true,
-   "raw": 46,
+   "raw": 48,
    "kept": 2,
    "note": "slug=code-metal",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Cognition",
@@ -164,18 +164,18 @@
    "kept": 0,
    "note": "slug=cognition",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Cohere",
    "group": "ailab",
    "type": "ashby",
    "ok": true,
-   "raw": 137,
+   "raw": 139,
    "kept": 0,
    "note": "slug=cohere",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.3
   },
   {
    "company": "Elicit",
@@ -197,7 +197,7 @@
    "kept": 0,
    "note": "slug=far-ai",
    "error": "",
-   "seconds": 0.4
+   "seconds": 23.9
   },
   {
    "company": "FVjobs",
@@ -205,7 +205,7 @@
    "type": "fvjobs",
    "ok": true,
    "raw": 494,
-   "kept": 79,
+   "kept": 80,
    "note": "CC0 data",
    "error": "",
    "seconds": 0.3
@@ -230,26 +230,26 @@
    "kept": 1,
    "note": "slug=goodfire",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.2
   },
   {
    "company": "Google / DeepMind",
    "group": "big",
    "type": "google",
    "ok": true,
-   "raw": 125,
+   "raw": 120,
    "kept": 17,
    "note": "",
    "error": "",
-   "seconds": 6.0
+   "seconds": 3.0
   },
   {
    "company": "H Company",
    "group": "ailab",
    "type": "ashby",
    "ok": true,
-   "raw": 26,
-   "kept": 0,
+   "raw": 29,
+   "kept": 3,
    "note": "slug=hcompany",
    "error": "",
    "seconds": 0.1
@@ -274,14 +274,14 @@
    "kept": 2,
    "note": "slug=harmonic",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Hugging Face",
    "group": "ailab",
    "type": "workable",
    "ok": true,
-   "raw": 5,
+   "raw": 7,
    "kept": 0,
    "note": "slug=huggingface",
    "error": "",
@@ -292,11 +292,11 @@
    "group": "board",
    "type": "iacr",
    "ok": true,
-   "raw": 50,
+   "raw": 49,
    "kept": 1,
    "note": "",
    "error": "",
-   "seconds": 0.8
+   "seconds": 0.5
   },
   {
    "company": "IBM",
@@ -307,18 +307,18 @@
    "kept": 0,
    "note": "",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.5
   },
   {
    "company": "IMDEA Software",
    "group": "research",
    "type": "link_scan",
    "ok": true,
-   "raw": 0,
+   "raw": 2,
    "kept": 0,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 1.4
+   "seconds": 1.3
   },
   {
    "company": "Imbue",
@@ -336,22 +336,22 @@
    "group": "research",
    "type": "link_scan",
    "ok": true,
-   "raw": 121,
+   "raw": 123,
    "kept": 4,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 3.3
+   "seconds": 2.1
   },
   {
    "company": "Jane Street",
    "group": "fm",
    "type": "greenhouse",
    "ok": true,
-   "raw": 215,
+   "raw": 212,
    "kept": 0,
    "note": "slug=janestreet",
    "error": "",
-   "seconds": 1.3
+   "seconds": 0.3
   },
   {
    "company": "JetBrains",
@@ -362,7 +362,7 @@
    "kept": 0,
    "note": "slug=jetbrains",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "LawZero",
@@ -373,7 +373,7 @@
    "kept": 1,
    "note": "slug=lawzero",
    "error": "",
-   "seconds": 0.4
+   "seconds": 0.2
   },
   {
    "company": "Ledger",
@@ -384,7 +384,7 @@
    "kept": 0,
    "note": "slug=ledger",
    "error": "",
-   "seconds": 0.1
+   "seconds": 0.2
   },
   {
    "company": "Logical Intelligence",
@@ -406,7 +406,7 @@
    "kept": 0,
    "note": "slug=metr",
    "error": "",
-   "seconds": 1.2
+   "seconds": 7.1
   },
   {
    "company": "Microsoft Research",
@@ -417,14 +417,14 @@
    "kept": 3,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 3.3
+   "seconds": 1.8
   },
   {
    "company": "Mistral AI",
    "group": "ailab",
    "type": "ashby",
    "ok": true,
-   "raw": 288,
+   "raw": 289,
    "kept": 7,
    "note": "slug=mistral.ai",
    "error": "",
@@ -439,18 +439,18 @@
    "kept": 1,
    "note": "slug=normalcomputing",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "OpenAI",
    "group": "ailab",
    "type": "ashby",
    "ok": true,
-   "raw": 890,
+   "raw": 885,
    "kept": 0,
    "note": "slug=openai",
    "error": "",
-   "seconds": 0.5
+   "seconds": 0.4
   },
   {
    "company": "PQShield",
@@ -461,14 +461,14 @@
    "kept": 0,
    "note": "slug=pqshield",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Perplexity",
    "group": "ailab",
    "type": "ashby",
    "ok": true,
-   "raw": 148,
+   "raw": 152,
    "kept": 4,
    "note": "slug=perplexity",
    "error": "",
@@ -483,7 +483,7 @@
    "kept": 0,
    "note": "slug=primeintellect",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Redwood Research",
@@ -494,18 +494,18 @@
    "kept": 1,
    "note": "slug=redwoodresearch",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.1
   },
   {
    "company": "Reflection AI",
    "group": "ailab",
    "type": "ashby",
    "ok": true,
-   "raw": 40,
+   "raw": 41,
    "kept": 0,
    "note": "slug=reflectionai",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.2
   },
   {
    "company": "Rocq Discourse",
@@ -516,7 +516,7 @@
    "kept": 1,
    "note": "30 threads",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.4
   },
   {
    "company": "SandboxAQ",
@@ -534,11 +534,11 @@
    "group": "ailab",
    "type": "greenhouse",
    "ok": true,
-   "raw": 151,
+   "raw": 145,
    "kept": 2,
    "note": "slug=scaleai",
    "error": "",
-   "seconds": 2.3
+   "seconds": 1.1
   },
   {
    "company": "Semgrep",
@@ -549,7 +549,7 @@
    "kept": 0,
    "note": "slug=semgrep",
    "error": "",
-   "seconds": 0.0
+   "seconds": 0.1
   },
   {
    "company": "SonarSource",
@@ -560,7 +560,7 @@
    "kept": 0,
    "note": "slug=sonarsource",
    "error": "",
-   "seconds": 1.5
+   "seconds": 11.1
   },
   {
    "company": "Theorem",
@@ -571,7 +571,7 @@
    "kept": 1,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "Thinking Machines",
@@ -582,7 +582,7 @@
    "kept": 0,
    "note": "slug=thinkingmachines",
    "error": "",
-   "seconds": 0.3
+   "seconds": 0.1
   },
   {
    "company": "Together AI",
@@ -593,7 +593,7 @@
    "kept": 0,
    "note": "slug=togetherai",
    "error": "",
-   "seconds": 1.1
+   "seconds": 0.6
   },
   {
    "company": "Trail of Bits",
@@ -604,7 +604,7 @@
    "kept": 0,
    "note": "slug=trailofbits",
    "error": "",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "company": "UK AI Security Institute",
@@ -615,7 +615,7 @@
    "kept": 0,
    "note": "slug=aisi",
    "error": "",
-   "seconds": 0.7
+   "seconds": 0.4
   },
   {
    "company": "Veridise",
@@ -626,18 +626,18 @@
    "kept": 0,
    "note": "pages_ok=1/1",
    "error": "",
-   "seconds": 0.4
+   "seconds": 0.2
   },
   {
    "company": "poolside",
    "group": "ailab",
    "type": "ashby",
    "ok": true,
-   "raw": 2,
+   "raw": 3,
    "kept": 0,
    "note": "slug=poolside",
    "error": "",
-   "seconds": 0.0
+   "seconds": 0.1
   }
  ]
 }
