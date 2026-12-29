@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T15:56:19+00:00",
+ "generated_at": "2026-12-29T14:45:16+00:00",
  "profile": "formal-methods+genai",
  "started": "2026-12-19",
- "count": 163,
+ "count": 161,
  "jobs": [
   {
    "id": "0fe9be7c3e19",
@@ -28,7 +28,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -57,7 +57,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -83,7 +83,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -112,7 +112,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -139,7 +139,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -164,7 +164,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -190,7 +190,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -218,7 +218,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -244,7 +244,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -270,7 +270,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -297,7 +297,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -325,7 +325,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -353,7 +353,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -381,16 +381,16 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
-   "id": "0ba29cc4c80b",
+   "id": "a696e34f7c13",
    "company": "FVjobs · AheadComputing",
    "group": "board",
    "title": "Formal Verification Engineer",
    "location": "Guadalajara, Mexico",
-   "url": "https://www.aheadcomputing.com/career/formal-verification-engineer",
+   "url": "https://aheadcomputing.com/#careers/formal-verification-engineer",
    "posted": null,
    "kind": "team",
    "tags": [
@@ -409,17 +409,17 @@
    "desc_len": 40161,
    "region": "other",
    "country": "",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
-   "id": "8c2434484f70",
+   "id": "0a0ee1ce95a7",
    "company": "FVjobs · AheadComputing",
    "group": "board",
    "title": "Senior Formal Verification Engineer",
    "location": "Portland, OR, USA / Guadalajara, Mexico / Austin, TX, USA",
-   "url": "https://www.aheadcomputing.com/career/senior-formal-verification-engineer",
+   "url": "https://aheadcomputing.com/#careers/senior-formal-verification-engineer",
    "posted": null,
    "kind": "team",
    "tags": [
@@ -438,8 +438,8 @@
    "desc_len": 40193,
    "region": "other",
    "country": "",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -466,7 +466,7 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -492,7 +492,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -520,7 +520,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -547,7 +547,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -575,7 +575,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -601,7 +601,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -628,7 +628,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -655,7 +655,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -683,7 +683,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -710,7 +710,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -737,7 +737,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -762,7 +762,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -789,7 +789,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -815,7 +815,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -840,7 +840,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -866,7 +866,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -891,7 +891,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -917,7 +917,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -944,7 +944,7 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -970,7 +970,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -995,7 +995,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1021,7 +1021,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1051,7 +1051,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1077,7 +1077,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1104,7 +1104,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1129,7 +1129,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1155,7 +1155,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1181,7 +1181,35 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
+   "v": 7
+  },
+  {
+   "id": "5ab7f9f6f021",
+   "company": "FVjobs · Google",
+   "group": "board",
+   "title": "Senior Software Engineer, Android Formal Verification",
+   "location": "Cambridge, MA",
+   "url": "https://www.google.com/about/careers/applications/jobs/results/108949809729020614-senior-software-engineer-android-formal-verification",
+   "posted": "2026-12-11",
+   "kind": "team",
+   "tags": [
+    "formal"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "reasoning",
+    "pl",
+    "ml"
+   ],
+   "tier": "match",
+   "desc_len": 6564,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1208,7 +1236,33 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
+   "v": 7
+  },
+  {
+   "id": "2721c6ce0c6c",
+   "company": "FVjobs · Harmonic",
+   "group": "board",
+   "title": "Research Engineer",
+   "location": "Palo Alto, CA",
+   "url": "https://jobs.ashbyhq.com/harmonic/700d7dd6-db2b-4693-9e11-40fb755a54c4",
+   "posted": "2025-07-10",
+   "kind": "team",
+   "tags": [],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal",
+    "genai",
+    "reasoning"
+   ],
+   "tier": "match",
+   "desc_len": 323,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1235,7 +1289,7 @@
    "region": "europe",
    "country": "Switzerland",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1262,7 +1316,7 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1288,7 +1342,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1315,7 +1369,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1342,7 +1396,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1369,7 +1423,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1395,21 +1449,19 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
    "id": "223765cf606d",
    "company": "FVjobs · Mathlib Initiative",
    "group": "board",
-   "title": "Open applications — part-time reviewers and autoformalization expert (Formal Frontier team)",
+   "title": "Open applications — part-time contract reviewers",
    "location": "Not stated (Remote)",
    "url": "https://mathlib-initiative.org/careers/",
    "posted": null,
    "kind": "team",
-   "tags": [
-    "formal"
-   ],
+   "tags": [],
    "via": "fvjobs",
    "elig": "unknown",
    "elig_why": "regular job: ask the team about internships",
@@ -1422,7 +1474,7 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1448,7 +1500,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1474,7 +1526,7 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1503,7 +1555,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1530,7 +1582,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1555,7 +1607,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1580,7 +1632,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1607,7 +1659,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1634,7 +1686,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1662,7 +1714,7 @@
    "region": "europe",
    "country": "Switzerland",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1687,7 +1739,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1714,7 +1766,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1741,7 +1793,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1768,7 +1820,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1794,7 +1846,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1820,7 +1872,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1847,7 +1899,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1874,33 +1926,7 @@
    "region": "europe",
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
-   "v": 7
-  },
-  {
-   "id": "04da3a068825",
-   "company": "FVjobs · Resolution",
-   "group": "board",
-   "title": "Lean Engineer",
-   "location": "Berkeley, CA",
-   "url": "https://jobs.ashbyhq.com/resolution/55d2db0f-9484-4429-bdaa-d039a8f05217",
-   "posted": "2026-10-06",
-   "kind": "team",
-   "tags": [
-    "formal"
-   ],
-   "via": "fvjobs",
-   "elig": "unknown",
-   "elig_why": "regular job: ask the team about internships",
-   "dtags": [
-    "genai"
-   ],
-   "tier": "match",
-   "desc_len": 471,
-   "region": "other",
-   "country": "",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1927,7 +1953,7 @@
    "region": "remote",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1954,7 +1980,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -1979,7 +2005,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2005,7 +2031,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2030,7 +2056,7 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2058,7 +2084,34 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
+   "v": 7
+  },
+  {
+   "id": "436bc7494d49",
+   "company": "FVjobs · Tencent (TEG, Hunyuan)",
+   "group": "board",
+   "title": "AI Infra Agent 研究员/研究工程师 (AI Infra Agent Researcher / Research Engineer)",
+   "location": "Beijing, China",
+   "url": "https://careers.tencent.com/jobdesc.html?postId=2125787337215623168",
+   "posted": "2026-11-26",
+   "kind": "team",
+   "tags": [
+    "ml"
+   ],
+   "via": "fvjobs",
+   "elig": "unknown",
+   "elig_why": "regular job: ask the team about internships",
+   "dtags": [
+    "formal",
+    "pl"
+   ],
+   "tier": "match",
+   "desc_len": 377,
+   "region": "other",
+   "country": "",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2083,33 +2136,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
-   "v": 7
-  },
-  {
-   "id": "133ac0a71a0d",
-   "company": "FVjobs · Thales",
-   "group": "board",
-   "title": "Stage en IA : automatisation de la conformité d'un référentiel documentaire et génération d'un code sécurisé (F/H)",
-   "location": "Gennevilliers, France",
-   "url": "https://thales.wd3.myworkdayjobs.com/Careers/job/Gennevilliers/stage-en-IA---automatisation-de-la-conformit-d-un-rfrentiel-documentaire-et-gnration-d-un-code-scuris_R0344649",
-   "posted": "2026-10-26",
-   "kind": "internship",
-   "tags": [
-    "ml"
-   ],
-   "via": "fvjobs",
-   "elig": "unknown",
-   "elig_why": "",
-   "dtags": [
-    "formal"
-   ],
-   "tier": "match",
-   "desc_len": 185,
-   "region": "europe",
-   "country": "France",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2137,7 +2164,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2162,7 +2189,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2190,7 +2217,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2218,7 +2245,7 @@
    "region": "remote",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2245,7 +2272,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2271,7 +2298,7 @@
    "region": "remote",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2297,35 +2324,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
-   "v": 7
-  },
-  {
-   "id": "5ab7f9f6f021",
-   "company": "Google / DeepMind",
-   "group": "big",
-   "title": "Senior Software Engineer, Android Formal Verification",
-   "location": "Cambridge, MA, USA",
-   "url": "https://www.google.com/about/careers/applications/jobs/results/108949809729020614-senior-software-engineer-android-formal-verification",
-   "posted": null,
-   "kind": "team",
-   "tags": [
-    "formal"
-   ],
-   "via": "google",
-   "elig": "unknown",
-   "elig_why": "regular job: ask the team about internships",
-   "dtags": [
-    "reasoning",
-    "pl",
-    "ml"
-   ],
-   "tier": "match",
-   "desc_len": 6564,
-   "region": "other",
-   "country": "",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2351,33 +2350,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
-   "v": 7
-  },
-  {
-   "id": "8270d12c88f4",
-   "company": "Harmonic",
-   "group": "prover",
-   "title": "Research Engineer",
-   "location": "Palo Alto",
-   "url": "https://jobs.ashbyhq.com/Harmonic/700d7dd6-db2b-4693-9e11-40fb755a54c4",
-   "posted": "2025-07-10",
-   "kind": "team",
-   "tags": [],
-   "via": "ashby",
-   "elig": "unknown",
-   "elig_why": "regular job: ask the team about internships",
-   "dtags": [
-    "formal",
-    "reasoning",
-    "ml"
-   ],
-   "tier": "match",
-   "desc_len": 2956,
-   "region": "other",
-   "country": "",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2404,7 +2377,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2432,7 +2405,7 @@
    "region": "remote",
    "country": "France",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2459,7 +2432,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2487,7 +2460,7 @@
    "region": "",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2512,7 +2485,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2539,7 +2512,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2565,7 +2538,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2590,7 +2563,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2615,7 +2588,7 @@
    "region": "remote",
    "country": "United Kingdom",
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2640,7 +2613,7 @@
    "region": "remote",
    "country": "France",
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2690,7 +2663,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2716,7 +2689,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2742,7 +2715,7 @@
    "region": "europe",
    "country": "Germany",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2766,7 +2739,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2790,7 +2763,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2814,7 +2787,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2838,7 +2811,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2862,31 +2835,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
-   "v": 7
-  },
-  {
-   "id": "1422af94cfac",
-   "company": "FVjobs · The Aerospace Corporation",
-   "group": "board",
-   "title": "2027 Formal Methods Researcher Graduate Intern",
-   "location": "El Segundo, CA / Huntsville, AL / Houston, TX / Colorado Springs, CO / Chantilly, VA / Cape Canaveral, FL / Albuquerque, NM",
-   "url": "https://aero.wd5.myworkdayjobs.com/external/job/El-Segundo-CA/XMLNAME-2027-Formal-Methods-Researcher-Graduate-Intern_R016552",
-   "posted": "2026-12-02",
-   "kind": "internship",
-   "tags": [
-    "formal"
-   ],
-   "via": "fvjobs",
-   "elig": "unknown",
-   "elig_why": "",
-   "dtags": [],
-   "tier": "formal",
-   "desc_len": 178,
-   "region": "other",
-   "country": "",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2913,7 +2862,7 @@
    "region": "europe",
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2940,7 +2889,7 @@
    "region": "europe",
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2968,7 +2917,7 @@
    "region": "remote",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -2996,7 +2945,7 @@
    "region": "remote",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3022,7 +2971,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3049,7 +2998,7 @@
    "region": "remote",
    "country": "United Kingdom",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3074,33 +3023,34 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
-   "id": "5a3e317418f4",
+   "id": "1a694f4ec89e",
    "company": "Microsoft Research",
    "group": "big",
-   "title": "Research Intern – OneDrive and SharePoint",
+   "title": "Research Intern – AI Agents, LLM Efficiency & GPU Optimization",
    "location": "",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557136624",
-   "posted": "2026-12-11",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557138809",
+   "posted": "2026-12-16",
    "kind": "internship",
-   "tags": [],
-   "via": "link_scan",
-   "elig": "phd",
-   "elig_why": "nquiry and theory into practice. Alongside fellow doctoral candidates and some of the world's best researchers, Researc",
-   "dtags": [
+   "tags": [
     "genai",
-    "reasoning",
     "ml"
    ],
+   "via": "link_scan",
+   "elig": "phd",
+   "elig_why": "te to the vibrant life of the research community. Currently enrolled in a PhD program in Computer Science, Mathematics, or a re",
+   "dtags": [
+    "reasoning"
+   ],
    "tier": "reasoning",
-   "desc_len": 3809,
+   "desc_len": 2044,
    "region": "",
    "country": "",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-28",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3127,7 +3077,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3154,7 +3104,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3180,7 +3130,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3206,7 +3156,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3232,33 +3182,7 @@
    "region": "europe",
    "country": "Germany",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
-   "v": 7
-  },
-  {
-   "id": "75cc38ad3877",
-   "company": "Amazon / AWS",
-   "group": "big",
-   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "location": "Luxembourg, LUX",
-   "url": "https://www.amazon.jobs/en/jobs/10574920/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
-   "posted": "2026-10-09",
-   "kind": "internship",
-   "tags": [
-    "ml"
-   ],
-   "via": "amazon",
-   "elig": "phd",
-   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-   "dtags": [
-    "genai"
-   ],
-   "tier": "genai",
-   "desc_len": 6051,
-   "region": "europe",
-   "country": "Central/Eastern Europe",
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3284,7 +3208,33 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
+   "v": 7
+  },
+  {
+   "id": "75cc38ad3877",
+   "company": "Amazon / AWS",
+   "group": "big",
+   "title": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "location": "Luxembourg, LUX",
+   "url": "https://www.amazon.jobs/en/jobs/10574920/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
+   "posted": "2026-10-09",
+   "kind": "internship",
+   "tags": [
+    "ml"
+   ],
+   "via": "amazon",
+   "elig": "phd",
+   "elig_why": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
+   "dtags": [
+    "genai"
+   ],
+   "tier": "genai",
+   "desc_len": 6051,
+   "region": "europe",
+   "country": "Central/Eastern Europe",
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3310,7 +3260,7 @@
    "region": "europe",
    "country": "Spain",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3335,7 +3285,7 @@
    "region": "europe",
    "country": "Switzerland",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3362,7 +3312,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3388,7 +3338,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3413,7 +3363,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3438,7 +3388,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3462,7 +3412,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3487,7 +3437,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3512,7 +3462,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3537,7 +3487,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3562,7 +3512,7 @@
    "region": "europe",
    "country": "Switzerland",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3587,7 +3537,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3612,7 +3562,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3637,7 +3587,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3662,7 +3612,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3687,7 +3637,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3712,7 +3662,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3737,7 +3687,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3761,7 +3711,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3786,7 +3736,7 @@
    "region": "remote",
    "country": "France",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3811,7 +3761,7 @@
    "region": "remote",
    "country": "United Kingdom",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3837,7 +3787,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3862,7 +3812,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3886,7 +3836,7 @@
    "region": "europe",
    "country": "Germany",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3913,32 +3863,33 @@
    "region": "",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
-   "id": "4e326178763d",
+   "id": "a9abc4690d39",
    "company": "Microsoft Research",
    "group": "big",
-   "title": "Research Intern – Compiler and Runtime Optimization of LLM Inference",
+   "title": "Research Intern – Efficient AI",
    "location": "",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393557132582",
-   "posted": "2026-12-10",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557139312",
+   "posted": "2026-12-16",
    "kind": "internship",
    "tags": [
-    "genai",
-    "pl"
+    "ml"
    ],
    "via": "link_scan",
-   "elig": "unknown",
-   "elig_why": "",
-   "dtags": [],
+   "elig": "phd",
+   "elig_why": "nquiry and theory into practice. Alongside fellow doctoral candidates and some of the world's best researchers, Researc",
+   "dtags": [
+    "genai"
+   ],
    "tier": "genai",
-   "desc_len": 888,
+   "desc_len": 2476,
    "region": "",
    "country": "",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-28",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3964,7 +3915,7 @@
    "region": "remote",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -3990,7 +3941,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4016,7 +3967,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4042,7 +3993,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4068,7 +4019,7 @@
    "region": "europe",
    "country": "France",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4093,7 +4044,7 @@
    "region": "remote",
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4119,7 +4070,7 @@
    "region": "europe",
    "country": "Central/Eastern Europe",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4145,7 +4096,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4169,7 +4120,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4194,7 +4145,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4219,7 +4170,7 @@
    "region": "europe",
    "country": "United Kingdom",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4245,7 +4196,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   },
   {
@@ -4271,7 +4222,7 @@
    "region": "other",
    "country": "",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "v": 7
   }
  ]
